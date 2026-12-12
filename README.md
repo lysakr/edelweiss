@@ -75,6 +75,13 @@ Lalu buka URL lokal yang ditampilkan di terminal (biasanya `http://localhost:300
 
 ---
 
+## Deploy ke GitHub Pages
+
+1. Upload isi folder ini ke repository GitHub.
+2. Buka **Settings → Pages**.
+3. Pada **Branch**, pilih `main` dan folder `/ (root)`, lalu klik **Save**.
+
+---
 
 ## Teknologi
 

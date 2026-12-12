@@ -3708,6 +3708,46 @@ return function render(t) {
         requestAnimationFrame(tick);
       })();
 
+      // Gallery Category Filter
+      const galFilterBtns = document.querySelectorAll('[data-gal-filter]');
+      const galShowcaseWrap = document.getElementById('galleryShowcaseWrap');
+      const galLocalWrap = document.getElementById('galleryLocalWrap');
+      const galCards = document.querySelectorAll('#galleryShowcaseGrid [data-gal-cat]');
+      galFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-gal-filter') || 'all';
+          galFilterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          if (cat === 'local') {
+            if (galShowcaseWrap) galShowcaseWrap.classList.add('hidden');
+            if (galLocalWrap) galLocalWrap.classList.remove('hidden');
+          } else {
+            if (galShowcaseWrap) galShowcaseWrap.classList.remove('hidden');
+            if (galLocalWrap) galLocalWrap.classList.toggle('hidden', cat !== 'all');
+            galCards.forEach((c) => {
+              const match = cat === 'all' || c.getAttribute('data-gal-cat') === cat;
+              c.classList.toggle('hidden', !match);
+            });
+          }
+        });
+      });
+
+      // Docs Sidebar Smooth Section Jump
+      const docsJumpBtns = document.querySelectorAll('[data-docs-jump]');
+      docsJumpBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-docs-jump');
+          const target = id ? document.getElementById(id) : null;
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          docsJumpBtns.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle('bg-[var(--accent-soft)]', on);
+            b.classList.toggle('text-[var(--accent-text)]', on);
+            b.classList.toggle('font-medium', on);
+            b.classList.toggle('text-[var(--text-sub)]', !on);
+          });
+        });
+      });
+
       requestAnimationFrame(() => syncIndicators(true));
       setTimeout(() => syncIndicators(true), 120);
       window.addEventListener('resize', () => syncIndicators(true));

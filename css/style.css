@@ -728,3 +728,69 @@
     0 12px 28px -6px rgba(22, 39, 32, 0.12),
     0 24px 48px -12px rgba(22, 39, 32, 0.10);
 }
+
+
+/* === TAHAP 2: PRO STUDIO WORKSPACE (FOREST PINE & WARM BRASS) === */
+#viewStudio {
+  background: var(--bg-app);
+}
+#viewStudio .glass-pane {
+  border-radius: 10px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(22, 39, 32, 0.04), 0 4px 12px -4px rgba(22, 39, 32, 0.05);
+  transition: border-color 180ms ease;
+}
+#viewStudio .glass-pane:focus-within {
+  border-color: var(--border-strong);
+}
+#viewStudio .panel-header-bar {
+  background: var(--bg-toolbar);
+  border-bottom: 1px solid var(--border);
+  min-height: 36px;
+}
+#stagePane {
+  border-color: var(--border-strong) !important;
+  box-shadow: 0 2px 6px rgba(22, 39, 32, 0.06), 0 10px 24px -8px rgba(22, 39, 32, 0.08) !important;
+}
+#stageViewport, .stage-bg-grid {
+  background-color: var(--bg-stage);
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+#editorPane textarea, #codeEditor {
+  background: var(--bg-editor);
+  color: var(--code-text);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  line-height: 1.58;
+}
+#timelineDock {
+  border-top: 1px solid var(--border-strong);
+}
+#timelinePlayhead, .timeline-playhead {
+  background: var(--accent-warm) !important;
+}
+.timeline-playhead::before {
+  border-top-color: var(--accent-warm) !important;
+}
+.rail-btn {
+  border-radius: 8px;
+}
+.rail-btn.rail-active {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: var(--accent-border);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+#viewStudio input[type="range"] {
+  accent-color: var(--accent);
+}
+#viewStudio select, #viewStudio input[type="text"], #viewStudio input[type="number"] {
+  border-radius: 6px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+#viewStudio select:focus, #viewStudio input[type="text"]:focus, #viewStudio input[type="number"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}

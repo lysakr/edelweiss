@@ -245,11 +245,11 @@
 
   </section>
 
-  <main id="viewStudio" class="hidden flex-1 flex flex-col min-h-0 lg:h-[calc(100vh-52px)] lg:max-h-[calc(100vh-52px)] lg:overflow-hidden p-2 gap-2">
+  <main id="viewStudio" class="hidden flex-1 flex flex-col min-h-0 lg:h-[calc(100vh-112px)] lg:max-h-[calc(100vh-112px)] lg:overflow-hidden px-2.5 pt-2.5 pb-24 lg:pb-2 gap-2">
   <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden gap-2">
 
     <!-- FAR-LEFT VERTICAL ACTIVITY RAIL (Studio Tool Navigation Bar) -->
-    <aside aria-label="Navigasi Panel Studio" class="glass-pane rounded-2xl px-2 py-1.5 lg:px-1.5 lg:py-2.5 flex lg:flex-col items-center justify-between gap-1.5 shrink-0 overflow-x-auto">
+    <aside aria-label="Navigasi Panel Studio" class="glass-pane rounded-[10px] px-2 py-1.5 lg:px-1.5 lg:py-2.5 flex lg:flex-col items-center justify-between gap-1.5 shrink-0 overflow-x-auto">
       <div class="flex lg:flex-col items-center gap-1">
         <button id="railCodeBtn" type="button" title="Toggle Panel Editor Kode" class="rail-btn rail-active w-8 h-8 rounded-md flex items-center justify-center cursor-pointer shrink-0">
           <i data-lucide="code-2" class="w-4 h-4"></i>
@@ -285,7 +285,7 @@
       <div class="flex-1 min-h-0 flex flex-col lg:flex-row items-stretch overflow-hidden">
 
         <!-- PANE 1 (LEFT): CODE EXPLORER & EDITOR -->
-        <section id="editorPane" style="flex-basis: 35%;" class="w-full lg:w-auto lg:min-w-[260px] lg:max-w-[58%] glass-pane rounded-2xl overflow-hidden flex flex-col h-[380px] lg:h-full shrink-0">
+        <section id="editorPane" style="flex-basis: 30%;" class="w-full lg:w-auto lg:min-w-[250px] lg:max-w-[54%] glass-pane rounded-[10px] overflow-hidden flex flex-col h-[380px] lg:h-full shrink-0">
           <!-- Panel Nav Bar: File Tab + Template + Auto/Run -->
           <div class="panel-header-bar px-2 py-1.5 flex items-center justify-between gap-1.5 shrink-0">
             <div class="flex items-center gap-1.5 min-w-0">
@@ -374,7 +374,7 @@
         <div id="splitResizer" class="hidden lg:flex flush-resizer" title="Geser untuk ubah lebar panel editor"></div>
 
         <!-- PANE 2 (CENTER): PROGRAM MONITOR + TRANSPORT BAR -->
-        <section id="stagePane" class="relative flex-1 min-w-0 glass-pane rounded-2xl overflow-hidden flex flex-col">
+        <section id="stagePane" class="relative flex-1 min-w-0 glass-pane rounded-[10px] overflow-hidden flex flex-col">
           <!-- Monitor Panel Navigation Bar -->
           <div class="panel-header-bar px-2 py-1 flex flex-wrap items-center justify-between gap-1 shrink-0">
             <div class="flex items-center gap-1.5 min-w-0">
@@ -488,7 +488,7 @@
         <div id="inspectorResizer" class="hidden lg:flex flush-resizer" title="Geser untuk ubah lebar panel Inspector"></div>
 
         <!-- PANE 3 (RIGHT): FLUSH DOCKED INSPECTOR PANEL -->
-        <aside id="inspectorCard" style="width: 300px;" class="w-full lg:w-auto lg:min-w-[250px] lg:max-w-[440px] glass-pane rounded-2xl overflow-hidden flex flex-col shrink-0 lg:h-full">
+        <aside id="inspectorCard" style="width: 276px;" class="w-full lg:w-auto lg:min-w-[240px] lg:max-w-[420px] glass-pane rounded-[10px] overflow-hidden flex flex-col shrink-0 lg:h-full">
           <!-- Inspector Navigation Header Bar -->
           <div class="panel-header-bar px-2 py-1.5 flex items-center justify-between gap-1 shrink-0">
             <span class="text-[10px] font-bold uppercase tracking-wider text-[var(--text-sub)] flex items-center gap-1">
@@ -720,7 +720,7 @@
       </div>
 
       <!-- FULL-WIDTH BOTTOM MULTI-TRACK NLE TIMELINE DOCK -->
-      <section id="timelineDock" class="glass-pane rounded-2xl overflow-hidden flex flex-col shrink-0">
+      <section id="timelineDock" class="glass-pane rounded-[10px] overflow-hidden flex flex-col shrink-0">
         <!-- Timeline Navigation & Scene Filmstrip Bar -->
         <div id="sceneBar" class="panel-header-bar px-2.5 py-1 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 overflow-x-auto custom-scroll min-w-0 flex-1">
@@ -821,62 +821,295 @@
   <!-- ======================================================================= -->
   <!-- VIEW 2: GALERI RENDER                                                   -->
   <!-- ======================================================================= -->
-  <section id="viewGallery" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 space-y-4 lg:overflow-y-auto custom-scroll">
-    <div class="studio-panel rounded-lg p-4 flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h2 class="font-display text-base font-bold text-[var(--text-main)] flex items-center gap-2">
-          <i data-lucide="film" class="w-4 h-4 text-[var(--accent-text)]"></i><span>Galeri Render Lokal</span>
-        </h2>
-        <p class="text-xs text-[var(--text-muted)]">Hasil render tersimpan permanen di penyimpanan browser (IndexedDB).</p>
+  <section id="viewGallery" class="hidden flex-1 w-full lg:overflow-y-auto custom-scroll">
+    <div class="max-w-[1160px] mx-auto px-6 sm:px-10 pt-10 pb-28 space-y-8">
+      <!-- Editorial Gallery Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[var(--border)]">
+        <div class="space-y-1.5">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent-text)]">Creative Showcase</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[var(--text-main)] tracking-[-0.025em]">
+            Galeri Karya &amp; Template
+          </h2>
+          <p class="text-xs sm:text-sm text-[var(--text-sub)]">
+            Jelajahi starter scene siap pakai atau putar ulang hasil render MP4 lokal yang tersimpan di browser.
+          </p>
+        </div>
+        <button id="refreshGalleryBtn" type="button" class="nb-btn st-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium cursor-pointer self-start sm:self-auto">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span>Muat Ulang Lokal</span>
+        </button>
       </div>
-      <button id="refreshGalleryBtn" type="button" class="nb-btn st-btn-soft inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer">
-        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span>Muat Ulang</span>
-      </button>
+
+      <!-- Category Filter Pills -->
+      <div id="galleryFilterBar" class="flex flex-wrap items-center gap-2">
+        <button type="button" data-gal-filter="all" class="ed-pill-btn is-active">Semua</button>
+        <button type="button" data-gal-filter="3d" class="ed-pill-btn">3D Lighting</button>
+        <button type="button" data-gal-filter="story" class="ed-pill-btn">Story 9:16</button>
+        <button type="button" data-gal-filter="shader" class="ed-pill-btn">Glass Shader</button>
+        <button type="button" data-gal-filter="ui" class="ed-pill-btn">Motion UI</button>
+        <button type="button" data-gal-filter="gen" class="ed-pill-btn">Generative</button>
+        <button type="button" data-gal-filter="local" class="ed-pill-btn">Render Lokal</button>
+      </div>
+
+      <!-- Curated Template Showcase Grid -->
+      <div id="galleryShowcaseWrap" class="space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Starter Showcase · 5 Scene</span>
+        </div>
+        <div id="galleryShowcaseGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <article class="tpl-card flex flex-col" data-gal-cat="3d">
+            <div class="tpl-thumb p-6 flex items-center justify-center relative" style="background: linear-gradient(135deg, #172720 0%, #243C32 100%);">
+              <svg viewBox="0 0 240 150" class="w-full h-full" aria-hidden="true">
+                <line x1="20" y1="118" x2="220" y2="118" stroke="rgba(216,228,220,0.22)" stroke-width="1"/>
+                <ellipse cx="120" cy="118" rx="46" ry="9" fill="rgba(16,28,23,0.55)"/>
+                <circle cx="120" cy="74" r="34" fill="rgba(247,246,242,0.14)" stroke="#DFC08B" stroke-width="1.6"/>
+                <path d="M102 58 A24 24 0 0 1 138 62" fill="none" stroke="#F7F5EF" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="174" cy="38" r="7" fill="#DFC08B"/>
+              </svg>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between font-mono text-[10px]">
+                  <span class="uppercase tracking-wider text-[var(--accent-text)]">3D Lighting</span>
+                  <span class="text-[var(--text-muted)]">16:9 · 60 fps</span>
+                </div>
+                <h3 class="font-display text-base font-semibold text-[var(--text-main)]">Blender Eevee Studio</h3>
+                <p class="text-xs text-[var(--text-sub)] leading-relaxed">Panggung 3D dengan pencahayaan studio lembut, bayangan halus, dan refleksi HDRI.</p>
+              </div>
+              <button type="button" data-launch-template="blenderEevee" class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-text)] hover:text-[var(--text-main)] transition cursor-pointer self-start">
+                <span>Buka di Studio</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="tpl-card flex flex-col" data-gal-cat="story">
+            <div class="tpl-thumb p-6 flex items-center justify-center relative" style="background: linear-gradient(135deg, #1B2D25 0%, #2C463A 100%);">
+              <svg viewBox="0 0 240 150" class="w-full h-full" aria-hidden="true">
+                <rect x="76" y="20" width="88" height="110" rx="6" fill="rgba(247,246,242,0.10)" stroke="#DFC08B" stroke-width="1.5"/>
+                <rect x="88" y="72" width="24" height="40" rx="3" fill="#B5925B" stroke="#F7F5EF" stroke-width="1.1"/>
+                <rect x="93" y="54" width="14" height="14" rx="3" fill="#F7F5EF"/>
+                <rect x="122" y="64" width="30" height="48" rx="3" fill="rgba(247,246,242,0.22)" stroke="rgba(247,246,242,0.5)" stroke-width="1"/>
+                <line x1="76" y1="112" x2="164" y2="112" stroke="#DFC08B" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between font-mono text-[10px]">
+                  <span class="uppercase tracking-wider text-[var(--accent-text)]">Story 9:16</span>
+                  <span class="text-[var(--text-muted)]">9:16 · 30 fps</span>
+                </div>
+                <h3 class="font-display text-base font-semibold text-[var(--text-main)]">Roblox Porch</h3>
+                <p class="text-xs text-[var(--text-sub)] leading-relaxed">Set vertikal 9:16 untuk storytelling pendek dengan karakter blok dan pencahayaan sore.</p>
+              </div>
+              <button type="button" data-launch-template="robloxPorch" class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-text)] hover:text-[var(--text-main)] transition cursor-pointer self-start">
+                <span>Buka di Studio</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="tpl-card flex flex-col" data-gal-cat="shader">
+            <div class="tpl-thumb p-6 flex items-center justify-center relative" style="background: linear-gradient(135deg, #14221C 0%, #22382E 100%);">
+              <svg viewBox="0 0 240 150" class="w-full h-full" aria-hidden="true">
+                <polygon points="120,22 164,75 120,128 76,75" fill="rgba(247,246,242,0.12)" stroke="#F7F5EF" stroke-width="1.5"/>
+                <polygon points="120,22 142,75 120,128 98,75" fill="rgba(181,146,91,0.32)" stroke="#DFC08B" stroke-width="1.2"/>
+                <line x1="76" y1="75" x2="164" y2="75" stroke="rgba(247,246,242,0.45)" stroke-width="1" stroke-dasharray="3 3"/>
+              </svg>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between font-mono text-[10px]">
+                  <span class="uppercase tracking-wider text-[var(--accent-text)]">Glass Shader</span>
+                  <span class="text-[var(--text-muted)]">16:9 · 60 fps</span>
+                </div>
+                <h3 class="font-display text-base font-semibold text-[var(--text-main)]">Studio Crystal</h3>
+                <p class="text-xs text-[var(--text-sub)] leading-relaxed">Prisma kristal refraktif dengan rotasi mulus dan kontras studio bersih.</p>
+              </div>
+              <button type="button" data-launch-template="crystal" class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-text)] hover:text-[var(--text-main)] transition cursor-pointer self-start">
+                <span>Buka di Studio</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="tpl-card flex flex-col" data-gal-cat="ui">
+            <div class="tpl-thumb p-6 flex items-center justify-center relative" style="background: linear-gradient(135deg, #182821 0%, #263E33 100%);">
+              <svg viewBox="0 0 240 150" class="w-full h-full" aria-hidden="true">
+                <rect x="52" y="42" width="76" height="54" rx="6" fill="rgba(247,246,242,0.10)" stroke="rgba(247,246,242,0.4)" stroke-width="1.2" transform="rotate(-7 90 69)"/>
+                <rect x="86" y="48" width="96" height="62" rx="6" fill="rgba(247,246,242,0.16)" stroke="#DFC08B" stroke-width="1.5"/>
+                <rect x="98" y="62" width="38" height="6" rx="2" fill="#F7F5EF"/>
+                <rect x="98" y="74" width="64" height="4" rx="2" fill="#DFC08B"/>
+                <rect x="98" y="84" width="48" height="4" rx="2" fill="rgba(247,246,242,0.4)"/>
+              </svg>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between font-mono text-[10px]">
+                  <span class="uppercase tracking-wider text-[var(--accent-text)]">Motion UI</span>
+                  <span class="text-[var(--text-muted)]">16:9 · 60 fps</span>
+                </div>
+                <h3 class="font-display text-base font-semibold text-[var(--text-main)]">3D Cards</h3>
+                <p class="text-xs text-[var(--text-sub)] leading-relaxed">Susunan kartu 3D kinetik untuk presentasi antarmuka dan video explainer.</p>
+              </div>
+              <button type="button" data-launch-template="cards" class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-text)] hover:text-[var(--text-main)] transition cursor-pointer self-start">
+                <span>Buka di Studio</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="tpl-card flex flex-col" data-gal-cat="gen">
+            <div class="tpl-thumb p-6 flex items-center justify-center relative" style="background: linear-gradient(135deg, #16251F 0%, #243A31 100%);">
+              <svg viewBox="0 0 240 150" class="w-full h-full" aria-hidden="true">
+                <rect x="50" y="86" width="18" height="34" rx="2" fill="rgba(247,246,242,0.16)" stroke="rgba(247,246,242,0.5)" stroke-width="1.1"/>
+                <rect x="76" y="66" width="18" height="54" rx="2" fill="rgba(95,163,130,0.45)" stroke="#F7F5EF" stroke-width="1.1"/>
+                <rect x="102" y="42" width="18" height="78" rx="2" fill="#B5925B" stroke="#F7F5EF" stroke-width="1.2"/>
+                <rect x="128" y="54" width="18" height="66" rx="2" fill="rgba(247,246,242,0.22)" stroke="#DFC08B" stroke-width="1.1"/>
+                <rect x="154" y="74" width="18" height="46" rx="2" fill="rgba(95,163,130,0.35)" stroke="rgba(247,246,242,0.5)" stroke-width="1.1"/>
+                <rect x="180" y="92" width="18" height="28" rx="2" fill="rgba(247,246,242,0.14)" stroke="rgba(247,246,242,0.4)" stroke-width="1.1"/>
+              </svg>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between font-mono text-[10px]">
+                  <span class="uppercase tracking-wider text-[var(--accent-text)]">Generative</span>
+                  <span class="text-[var(--text-muted)]">16:9 · Loop</span>
+                </div>
+                <h3 class="font-display text-base font-semibold text-[var(--text-main)]">Voxel Wave</h3>
+                <p class="text-xs text-[var(--text-sub)] leading-relaxed">Gelombang blok 3D generatif yang ritmis untuk latar dan stock motion.</p>
+              </div>
+              <button type="button" data-launch-template="wave" class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-text)] hover:text-[var(--text-main)] transition cursor-pointer self-start">
+                <span>Buka di Studio</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Local IndexedDB Renders Section -->
+      <div id="galleryLocalWrap" class="pt-6 border-t border-[var(--border)] space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Arsip Render Lokal (IndexedDB)</span>
+        </div>
+        <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
     </div>
-    <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
   </section>
 
   <!-- ======================================================================= -->
-  <!-- VIEW 3: DOKUMENTASI & SKILL.MD                                          -->
+  <!-- VIEW 3: DOKUMENTASI & SKILL.MD (Minimalist Sidebar Editorial Docs)      -->
   <!-- ======================================================================= -->
-  <section id="viewDocs" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-5 space-y-4 lg:overflow-y-auto custom-scroll">
-    <div class="studio-panel rounded-lg p-4 flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h2 class="font-display text-base font-bold text-[var(--text-main)] flex items-center gap-2">
-          <i data-lucide="book-open" class="w-4 h-4 text-[var(--accent-text)]"></i><span>Dokumentasi Composition 3D</span>
-        </h2>
-        <p class="text-xs text-[var(--text-muted)]">Salin Markdown atau unduh <code class="bg-[var(--bg-editor)] px-1.5 py-0.5 rounded text-[var(--accent-text)] font-mono">SKILL.md</code> untuk AI agent.</p>
+  <section id="viewDocs" class="hidden flex-1 w-full lg:overflow-y-auto custom-scroll">
+    <div class="max-w-[1160px] mx-auto px-6 sm:px-10 pt-10 pb-28">
+      <!-- Docs Top Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[var(--border)] mb-8">
+        <div class="space-y-1.5">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent-text)]">Documentation</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[var(--text-main)] tracking-[-0.025em]">
+            Panduan Composition 3D
+          </h2>
+          <p class="text-xs sm:text-sm text-[var(--text-sub)]">
+            Referensi runtime Three.js, Canvas 2D, audio, dan ekspor <code class="bg-[var(--bg-secondary)] px-1.5 py-0.5 rounded text-[var(--accent-text)] font-mono text-[11px]">SKILL.md</code> untuk AI agent.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <button id="copyDocsMdBtn" type="button" class="nb-btn st-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium cursor-pointer">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Salin Markdown</span>
+          </button>
+          <button id="downloadSkillMdBtn" type="button" class="nb-btn st-btn-active inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium cursor-pointer">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Unduh SKILL.md</span>
+          </button>
+        </div>
       </div>
-      <div class="flex items-center gap-2">
-        <button id="copyDocsMdBtn" type="button" class="nb-btn st-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer">
-          <i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Salin Markdown</span>
-        </button>
-        <button id="downloadSkillMdBtn" type="button" class="nb-btn st-btn-active inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer">
-          <i data-lucide="download" class="w-3.5 h-3.5"></i><span>Unduh SKILL.md</span>
-        </button>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Sidebar Navigation -->
+        <aside class="lg:col-span-3 lg:sticky lg:top-6 space-y-1" aria-label="Navigasi Dokumentasi">
+          <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)] px-3 pb-2">Daftar Bagian</div>
+          <button type="button" data-docs-jump="doc-runtime" class="docs-nav-btn w-full text-left px-3 py-2 rounded-lg text-xs font-medium bg-[var(--accent-soft)] text-[var(--accent-text)] transition cursor-pointer">01 · Kontrak Runtime</button>
+          <button type="button" data-docs-jump="doc-vars" class="docs-nav-btn w-full text-left px-3 py-2 rounded-lg text-xs text-[var(--text-sub)] hover:bg-[var(--bg-secondary)] hover:text-[var(--text-main)] transition cursor-pointer">02 · Variabel &amp; API</button>
+          <button type="button" data-docs-jump="doc-meta" class="docs-nav-btn w-full text-left px-3 py-2 rounded-lg text-xs text-[var(--text-sub)] hover:bg-[var(--bg-secondary)] hover:text-[var(--text-main)] transition cursor-pointer">03 · Meta, Props &amp; Look</button>
+          <button type="button" data-docs-jump="doc-audio" class="docs-nav-btn w-full text-left px-3 py-2 rounded-lg text-xs text-[var(--text-sub)] hover:bg-[var(--bg-secondary)] hover:text-[var(--text-main)] transition cursor-pointer">04 · Audio &amp; Export MP4</button>
+        </aside>
+
+        <!-- Main Documentation Article -->
+        <article class="lg:col-span-9 space-y-10 text-sm text-[var(--text-sub)] leading-relaxed">
+          <!-- 01 -->
+          <section id="doc-runtime" class="space-y-4 pb-8 border-b border-[var(--border)]">
+            <div class="font-mono text-[11px] text-[var(--accent-text)]">01 / RUNTIME CONTRACT</div>
+            <h3 class="font-display text-xl font-bold text-[var(--text-main)] tracking-[-0.02em]">Kontrak Runtime 3D &amp; 2D</h3>
+            <p>
+              Setiap skrip dijalankan sekali untuk tahap <strong class="text-[var(--text-main)]">setup</strong> (membuat geometri, material, cahaya), lalu wajib mengembalikan fungsi <code class="bg-[var(--bg-secondary)] px-1.5 py-0.5 rounded text-[var(--accent-text)] font-mono text-xs">render(t, D, P, overlayCtx)</code> yang dipanggil secara deterministik di setiap frame.
+            </p>
+            <pre class="rounded-[10px] bg-[#16231D] text-[#E9ECEA] border border-[#2B3E35] p-4 font-mono text-xs leading-relaxed overflow-x-auto"><code><span style="color:#8EA59A;">/* meta {"dur": 8, "fps": 60, "ratio": "16:9"} */</span>
+const mesh = new THREE.Mesh(
+  new THREE.OctahedronGeometry(1.2, 0),
+  new THREE.MeshStandardMaterial({ color: 0x2D5A47, roughness: 0.25 })
+);
+scene.add(mesh);
+
+<span style="color:#DFC08B;">return function</span> render(t, D, P, overlayCtx) {
+  mesh.rotation.y = t * 1.1;
+  renderer.render(scene, camera);
+};</code></pre>
+            <div class="rounded-[10px] border-l-2 border-[var(--accent)] bg-[var(--bg-surface)] border border-[var(--border)] px-4 py-3 text-xs text-[var(--text-sub)]">
+              <strong class="text-[var(--text-main)]">Deterministik:</strong> Jangan gunakan <code class="font-mono">Date.now()</code> atau <code class="font-mono">Math.random()</code> di dalam <code class="font-mono">render()</code> agar hasil export MP4 identik dengan pratinjau. Gunakan parameter <code class="font-mono">t</code> dan <code class="font-mono">helpers.rnd(seed)</code>.
+            </div>
+          </section>
+
+          <!-- 02 -->
+          <section id="doc-vars" class="space-y-4 pb-8 border-b border-[var(--border)]">
+            <div class="font-mono text-[11px] text-[var(--accent-text)]">02 / ENVIRONMENT API</div>
+            <h3 class="font-display text-xl font-bold text-[var(--text-main)] tracking-[-0.02em]">Variabel Tersedia</h3>
+            <div class="overflow-x-auto rounded-[10px] border border-[var(--border)] bg-[var(--bg-surface)]">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead class="bg-[var(--bg-toolbar)] font-semibold text-[var(--text-main)] border-b border-[var(--border)]">
+                  <tr>
+                    <th class="px-4 py-2.5">Variabel</th>
+                    <th class="px-4 py-2.5">Kegunaan</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border)]">
+                  <tr><td class="px-4 py-2.5 font-mono font-medium text-[var(--accent-text)]">THREE, scene, camera, renderer</td><td class="px-4 py-2.5">Objek Three.js siap pakai (otomatis di-dispose saat reload)</td></tr>
+                  <tr><td class="px-4 py-2.5 font-mono font-medium text-[var(--accent-text)]">t, D, W, H, P</td><td class="px-4 py-2.5">Waktu (detik), durasi total, lebar/tinggi genap, dan nilai props dinamis</td></tr>
+                  <tr><td class="px-4 py-2.5 font-mono font-medium text-[var(--accent-text)]">overlayCtx</td><td class="px-4 py-2.5">Canvas 2D transparan di atas WebGL untuk tipografi, caption, dan HUD</td></tr>
+                  <tr><td class="px-4 py-2.5 font-mono font-medium text-[var(--accent-text)]">assets</td><td class="px-4 py-2.5">Model 3D <code class="font-mono">.glb/.gltf</code> yang diunggah (panggil <code class="font-mono">assets.nama.clone()</code>)</td></tr>
+                  <tr><td class="px-4 py-2.5 font-mono font-medium text-[var(--accent-text)]">helpers</td><td class="px-4 py-2.5 font-mono text-[11px]">keyframes, camPath, squash, eeveeLight, playRig, clamp01, lerp, seg, easeOutCubic, easeInOutCubic, easeOutBack, rnd, makeTextTexture</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 03 -->
+          <section id="doc-meta" class="space-y-4 pb-8 border-b border-[var(--border)]">
+            <div class="font-mono text-[11px] text-[var(--accent-text)]">03 / DECLARATIVE BLOCKS</div>
+            <h3 class="font-display text-xl font-bold text-[var(--text-main)] tracking-[-0.02em]">Blok Meta, Props &amp; Look</h3>
+            <p>
+              Tambahkan komentar deklaratif di bagian atas skrip untuk mengatur rasio, slider inspector kanan, dan grading HDRI Eevee secara otomatis.
+            </p>
+            <pre class="rounded-[10px] bg-[#16231D] text-[#E9ECEA] border border-[#2B3E35] p-4 font-mono text-xs leading-relaxed overflow-x-auto"><code><span style="color:#DFC08B;">/* meta {"dur": 10, "ratio": "9:16", "fps": 60} */</span>
+<span style="color:#DFC08B;">/* props {"speed": {"val": 1.2, "min": 0.2, "max": 3, "step": 0.1}} */</span>
+<span style="color:#DFC08B;">/* look {"hdri": "studio", "exposure": 1.1, "bloom": 0.25, "vignette": 0.2} */</span></code></pre>
+          </section>
+
+          <!-- 04 -->
+          <section id="doc-audio" class="space-y-4">
+            <div class="font-mono text-[11px] text-[var(--accent-text)]">04 / AUDIO &amp; RENDERING</div>
+            <h3 class="font-display text-xl font-bold text-[var(--text-main)] tracking-[-0.02em]">Audio Mixer &amp; Export MP4 Lokal</h3>
+            <p>
+              Unggah track Voice-Over, BGM, atau deklarasikan blok <code class="bg-[var(--bg-secondary)] px-1.5 py-0.5 rounded text-[var(--accent-text)] font-mono text-xs">/* sfx [...] */</code> di kode. Saat tombol <strong class="text-[var(--text-main)]">Export MP4</strong> ditekan, seluruh frame WebGL + Canvas 2D + audio akan di-mux lokal menggunakan WebCodecs &amp; <code class="font-mono text-xs">mp4-muxer</code>.
+            </p>
+            <div class="rounded-[10px] border-l-2 border-[#B5925B] bg-[var(--bg-surface)] border border-[var(--border)] px-4 py-3 text-xs text-[var(--text-sub)]">
+              <strong class="text-[var(--text-main)]">Tips Lokal:</strong> Jalankan selalu melalui server HTTP lokal (<code class="font-mono">python -m http.server 8000</code>) atau GitHub Pages agar WebCodecs berjalan penuh tanpa batasan keamanan browser.
+            </div>
+          </section>
+        </article>
       </div>
     </div>
-
-    <article class="studio-panel rounded-lg p-5 sm:p-6 space-y-4 text-xs sm:text-sm text-[var(--text-sub)] leading-relaxed">
-      <h3 class="font-display text-sm font-bold text-[var(--accent-text)]">1. Kontrak Runtime 3D</h3>
-      <p>Kode dijalankan sekali untuk tahap <strong class="text-[var(--text-main)]">setup</strong>, lalu wajib mengembalikan fungsi <code class="bg-[var(--bg-editor)] px-1.5 py-0.5 rounded text-[var(--accent-text)] font-mono">return function render(t, D, P, overlayCtx) { ... };</code> yang dipanggil deterministik setiap frame.</p>
-      <h3 class="font-display text-sm font-bold text-[var(--accent-text)]">2. Variabel Tersedia</h3>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs border-collapse rounded-md overflow-hidden border border-[var(--border)]">
-          <thead class="bg-[var(--bg-toolbar)] font-semibold text-[var(--text-main)]">
-            <tr><th class="border border-[var(--border)] px-3 py-2">Variabel</th><th class="border border-[var(--border)] px-3 py-2">Kegunaan</th></tr>
-          </thead>
-          <tbody class="bg-[var(--bg-editor)]">
-            <tr><td class="border border-[var(--border)] px-3 py-2 font-mono font-semibold text-[var(--accent-text)]">THREE, scene, camera, renderer</td><td class="border border-[var(--border)] px-3 py-2">Objek Three.js siap pakai (otomatis di-dispose saat reload)</td></tr>
-            <tr><td class="border border-[var(--border)] px-3 py-2 font-mono font-semibold text-[var(--accent-text)]">t, D, W, H, P</td><td class="border border-[var(--border)] px-3 py-2">Waktu (detik), durasi total, lebar/tinggi genap, dan nilai props</td></tr>
-            <tr><td class="border border-[var(--border)] px-3 py-2 font-mono font-semibold text-[var(--accent-text)]">overlayCtx</td><td class="border border-[var(--border)] px-3 py-2">Canvas 2D transparan di atas WebGL untuk fade/teks/HUD</td></tr>
-            <tr><td class="border border-[var(--border)] px-3 py-2 font-mono font-semibold text-[var(--accent-text)]">assets</td><td class="border border-[var(--border)] px-3 py-2">Model 3D <code>.glb/.gltf</code> yang diunggah (panggil <code>assets.nama.clone()</code>)</td></tr>
-            <tr><td class="border border-[var(--border)] px-3 py-2 font-mono font-semibold text-[var(--accent-text)]">helpers</td><td class="border border-[var(--border)] px-3 py-2"><code>keyframes, camPath, squash, eeveeLight, playRig, clamp01, lerp, seg, easeOutCubic, easeInOutCubic, easeOutBack, rnd, makeTextTexture</code></td></tr>
-            <tr><td class="border border-[var(--border)] px-3 py-2 font-mono font-semibold text-[var(--accent-text)]">/* look {...} */</td><td class="border border-[var(--border)] px-3 py-2">Otomatis atur Blender Eevee HDRI (<code>studio/sunset/ocean/night</code>), <code>exposure</code>, <code>bloom</code>, <code>vignette</code>, <code>contrast</code>, <code>sat</code> langsung dari kode</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </article>
   </section>
 
   <!-- ======================================================================= -->
@@ -917,7 +1150,7 @@
         <span id="exportPercentText" class="font-mono text-sm font-bold px-2.5 py-1 rounded-md bg-[var(--accent-soft)] text-[var(--accent-text)]">0%</span>
       </div>
       <div class="w-full h-2.5 bg-[var(--bg-editor)] rounded-full overflow-hidden border border-[var(--border)]">
-        <div id="exportProgressBar" class="h-full bg-gradient-to-r from-[#252522] to-[#A88D73] transition-all duration-75 rounded-full" style="width: 0%"></div>
+        <div id="exportProgressBar" class="h-full bg-gradient-to-r from-[#2D5A47] to-[#B5925B] transition-all duration-75 rounded-full" style="width: 0%"></div>
       </div>
       <div class="flex items-center justify-between text-xs font-mono text-[var(--text-sub)]">
         <span id="exportFrameStatus">Frame 0 / 150</span>
