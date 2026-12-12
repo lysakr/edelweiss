@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edelweiss Studio</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col">
+
+  <!-- EDITORIAL MINIMALIST TOP NAVIGATION -->
+  <header class="studio-toolbar w-full border-b border-[var(--border)] px-4 sm:px-6 h-12 flex items-center justify-between gap-3 sticky top-0 z-30 shrink-0">
+    <!-- Left: Brand + Subtle Project Selector -->
+    <div class="flex items-center gap-2.5 min-w-0 shrink-0">
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-2 cursor-pointer text-left">
+        <img src="assets/logo.png" alt="Edelweiss Studio" class="w-5 h-5 object-contain shrink-0" />
+        <span class="font-display text-sm font-bold text-[var(--text-main)] tracking-[-0.02em]">Edelweiss Studio</span>
+      </button>
+      <div id="studioProjectTitleWrap" class="hidden items-center gap-2.5 min-w-0">
+        <span class="text-[var(--border-strong)] select-none">/</span>
+        <input id="projectTitleInput" type="text" value="Proyek Tanpa Judul" aria-label="Nama Proyek" title="Klik untuk ganti nama proyek" class="w-36 xl:w-44 bg-transparent hover:bg-[var(--bg-secondary)] focus:bg-[var(--bg-surface)] border border-transparent hover:border-[var(--border)] focus:border-[var(--accent)] rounded-md px-2 py-0.5 text-xs font-medium text-[var(--text-sub)] focus:text-[var(--text-main)] truncate transition" />
+      </div>
+    </div>
+
+    <!-- Center: Minimalist Text Navigation + Studio Workspace Presets -->
+    <div class="flex items-center gap-4 min-w-0 h-full">
+
+
+      <!-- Workspace Presets (Shown only inside Studio on Desktop) -->
+      <div id="workspacePresetsBar" class="ws-segmented hidden items-center gap-0.5 p-0.5" aria-label="Preset Tata Letak">
+        <span id="wsPresetIndicator" class="ws-liquid-indicator" aria-hidden="true"></span>
+        <button type="button" data-ws="editing" class="ws-pill ws-pill-active px-2.5 py-0.5 rounded-md text-[11px] cursor-pointer">Editing</button>
+        <button type="button" data-ws="coding" class="ws-pill px-2.5 py-0.5 rounded-md text-[11px] cursor-pointer">Coding</button>
+        <button type="button" data-ws="fx" class="ws-pill px-2.5 py-0.5 rounded-md text-[11px] cursor-pointer">FX</button>
+        <button type="button" data-ws="audio" class="ws-pill px-2.5 py-0.5 rounded-md text-[11px] cursor-pointer">Audio</button>
+      </div>
+    </div>
+
+    <!-- Right: Editorial Primary CTA on Non-Studio Views + Full Studio Controls inside Studio -->
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="themeCycleBtn" type="button" title="Ganti Tema (Light / Dark)" class="nb-btn st-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer">
+        <i data-lucide="sun-medium" class="w-3.5 h-3.5 text-[var(--accent-text)]"></i>
+        <span id="themeCycleLabel" class="hidden 2xl:inline">Light</span>
+      </button>
+
+      <!-- Editorial Action (visible on Beranda / Galeri / Docs / Tentang) -->
+      <button id="navOpenStudioCta" type="button" class="nb-btn st-btn-active inline-flex items-center gap-1.5 font-medium text-xs px-3.5 py-1.5 rounded-lg cursor-pointer">
+        <span>Open Studio</span>
+        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+      </button>
+
+      <!-- Studio-Specific Action Group (shown automatically when inside Studio) -->
+      <div id="studioHeaderActions" class="hidden items-center gap-1">
+        <button id="focusModeBtn" type="button" title="Mode Fokus (F)" class="nb-btn st-btn p-1.5 rounded-lg cursor-pointer">
+          <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+        </button>
+        <button id="exportProjectBtn" type="button" title="Simpan Proyek (.json)" class="nb-btn st-btn p-1.5 rounded-lg cursor-pointer">
+          <i data-lucide="folder-down" class="w-3.5 h-3.5"></i>
+        </button>
+        <button id="importProjectBtn" type="button" title="Buka Proyek (.json)" class="nb-btn st-btn p-1.5 rounded-lg cursor-pointer">
+          <i data-lucide="folder-up" class="w-3.5 h-3.5"></i>
+        </button>
+        <input id="importProjectInput" type="file" accept=".json" class="hidden" />
+        <button id="preflightBtn" type="button" title="Cek Semua Scene" class="nb-btn st-btn p-1.5 rounded-lg cursor-pointer">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+        </button>
+        <button id="snapshotBtn" type="button" title="Simpan Snapshot PNG" class="nb-btn st-btn p-1.5 rounded-lg cursor-pointer">
+          <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+        </button>
+        <div class="w-px h-4 bg-[var(--border)] mx-0.5 hidden sm:block"></div>
+        <button id="renderAllBtn" type="button" title="Render Semua Scene ke 1 MP4" class="nb-btn st-btn inline-flex items-center gap-1 font-medium text-xs px-2.5 py-1.5 rounded-lg cursor-pointer">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+          <span class="hidden md:inline">Render Semua</span>
+        </button>
+        <button id="renderBtn" type="button" title="Render Scene Aktif ke MP4" class="nb-btn st-btn-active inline-flex items-center gap-1.5 font-medium text-xs px-3 py-1.5 rounded-lg cursor-pointer">
+          <i data-lucide="film" class="w-3.5 h-3.5"></i>
+          <span>Render</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- FLOATING BOTTOM INTERACTIVE LIQUID GLASS NAVIGATION -->
+  <div id="floatingNavDock" class="floating-nav-dock">
+    <nav id="mainNavBar" class="nav-bar-group" aria-label="Navigasi Utama">
+      <span id="navGlassSheen" class="nav-glass-sheen" aria-hidden="true"></span>
+      <span id="mainNavIndicator" class="nav-editorial-indicator" aria-hidden="true"></span>
+      <button id="navHomeBtn" type="button" class="nav-seg-btn nav-seg-active text-xs flex items-center gap-1.5 cursor-pointer">
+        <span>Beranda</span>
+      </button>
+      <button id="navStudioBtn" type="button" class="nav-seg-btn nav-seg-idle text-xs flex items-center gap-1.5 cursor-pointer">
+        <span>Studio</span>
+      </button>
+      <button id="navGalleryBtn" type="button" class="nav-seg-btn nav-seg-idle text-xs flex items-center gap-1.5 cursor-pointer">
+        <span>Galeri</span>
+        <span id="galleryCountBadge" class="text-[10px] px-1.5 py-0.2 rounded-full bg-[var(--bg-secondary)] text-[var(--text-sub)] font-mono transition">0</span>
+      </button>
+      <button id="navDocsBtn" type="button" class="nav-seg-btn nav-seg-idle text-xs flex items-center gap-1.5 cursor-pointer">
+        <span>Docs</span>
+      </button>
+      <button id="navAboutBtn" type="button" class="nav-seg-btn nav-seg-idle text-xs flex items-center gap-1.5 cursor-pointer">
+        <span>Tentang</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 1: STUDIO (Pro NLE Workstation with Per-Panel Navigation Bars)     -->
+  <!-- ======================================================================= -->
+  <!-- ======================================================================= -->
+  <!-- VIEW 0: BERANDA (Phase 1 — Editorial Minimalist Creative Workspace)     -->
+  <!-- ======================================================================= -->
+  <section id="viewHome" class="flex-1 w-full lg:overflow-y-auto custom-scroll">
+
+    <!-- SECTION 1: FULL-BLEED DEEP FOREST PINE HERO + ELASTIC BRASS NET -->
+    <div id="homeHeroWrap" class="ed-hero-pine relative w-full overflow-hidden border-b border-[#2A4238]">
+      <canvas id="homeWebCanvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+      <div class="relative z-10 max-w-[1160px] mx-auto px-6 sm:px-10 pt-20 pb-16 sm:pt-28 sm:pb-24 pointer-events-none">
+        <div class="max-w-3xl space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full border border-[#C8A267]/35 bg-[#0F1B16]/75 font-mono text-[11px] uppercase tracking-[0.14em] text-[#DFC08B]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#C8A267]"></span>
+            <span>Edelweiss Studio · Three.js &amp; Canvas 2D</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-[68px] font-bold text-[#F7F5EF] leading-[1.03] tracking-[-0.035em]">
+            Create in code.<br /><span class="text-[#D8B882]">Bring ideas to life.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#C4CFC9] leading-relaxed max-w-xl">
+            An intuitive creative workspace for building 2D and 3D animations directly in your browser.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-4 pointer-events-auto">
+            <button id="heroOpenStudioBtn" type="button" class="ed-btn-brass inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold cursor-pointer">
+              <span>Open Studio</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <button id="heroOpenGalleryBtn" type="button" class="ed-btn-pine-ghost inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium cursor-pointer">
+              <span>Explore Gallery</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Subtle Interactive Mesh Readout -->
+        <div class="mt-16 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-[#98AAA0]">
+          <span id="homeWebHud">elastic net · gerak kursor untuk melenturkan jaring · klik untuk riak</span>
+          <div class="flex items-center gap-4 pointer-events-auto">
+            <button id="homeWebPulseBtn" type="button" class="text-[#DFC08B] hover:text-white transition cursor-pointer">pluck net ↗</button>
+            <span class="text-white/20">|</span>
+            <span>browser-native MP4 · 60 fps</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: INTERACTIVE WORKSPACE PREVIEW + LIVE CODE SYNC -->
+    <div class="max-w-[1160px] mx-auto px-6 sm:px-10 pt-14 pb-28 sm:pt-16 sm:pb-32 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)]">Interactive Workspace</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[var(--text-main)] tracking-[-0.025em]">
+            Direct visual feedback as you write.
+          </h2>
+        </div>
+        <button id="homeTryLiveBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-main)] hover:text-[var(--accent-text)] transition cursor-pointer self-start sm:self-auto">
+          <span>Launch full editor</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Left: Interactive Live 3D Canvas Preview -->
+        <div class="lg:col-span-7 rounded-[12px] border border-[#2A3B34] bg-[#141E1A] overflow-hidden flex flex-col ed-elevated-frame">
+          <div class="px-4 py-2.5 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#A09C93]">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-home-shape="crystal" class="home-shape-btn px-2 py-0.5 rounded bg-white/15 text-white transition cursor-pointer">Crystal</button>
+              <button type="button" data-home-shape="wave" class="home-shape-btn px-2 py-0.5 rounded hover:bg-white/10 text-[#A09C93] transition cursor-pointer">Voxel Wave</button>
+              <button type="button" data-home-shape="cards" class="home-shape-btn px-2 py-0.5 rounded hover:bg-white/10 text-[#A09C93] transition cursor-pointer">3D Cards</button>
+              <button type="button" data-home-shape="blenderEevee" class="home-shape-btn px-2 py-0.5 rounded hover:bg-white/10 text-[#A09C93] transition cursor-pointer">Eevee</button>
+              <button type="button" data-home-shape="robloxPorch" class="home-shape-btn px-2 py-0.5 rounded hover:bg-white/10 text-[#A09C93] transition cursor-pointer">Porch 9:16</button>
+            </div>
+            <button id="homeWireToggle" type="button" class="px-2 py-0.5 rounded border border-white/15 hover:border-white/40 text-[#EFEDE7] transition cursor-pointer">Solid</button>
+          </div>
+          <div class="relative flex-1 min-h-[300px] sm:min-h-[360px] flex items-center justify-center cursor-grab active:cursor-grabbing">
+            <canvas id="homeLiveCanvas" width="640" height="380" class="w-full h-full block"></canvas>
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-none">
+              <span id="homeLiveHud" class="font-mono text-[10px] text-[#EFEDE7]/75 bg-black/40 px-2.5 py-1 rounded">drag to orbit · 60 fps</span>
+              <div class="pointer-events-auto flex items-center gap-2 bg-black/50 px-2.5 py-1 rounded border border-white/10">
+                <span class="font-mono text-[10px] text-[#A09C93]">speed</span>
+                <input id="homeSpeedSlider" type="range" min="0" max="2.5" step="0.1" value="1.0" class="w-20 accent-[#B5925B] cursor-pointer" />
+                <span id="homeSpeedVal" class="font-mono text-[10px] text-[#EFEDE7] w-7 text-right">1.0x</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live-Synced Code Snippet & Launch -->
+        <div class="lg:col-span-5 rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 flex flex-col justify-between gap-6 ed-elevated-frame">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between font-mono text-[11px] text-[var(--text-muted)]">
+              <span>scene.js</span>
+              <span id="homeCodeStatus" class="text-[var(--accent-text)]">live synced</span>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-[var(--text-main)] tracking-[-0.015em]">
+              Code, preview, audio &amp; MP4 in one place
+            </h3>
+            <p class="text-sm text-[var(--text-sub)] leading-relaxed">
+              Geser kanvas 3D di kiri, ganti preset, atau atur kecepatan — kode di bawah ikut tersinkron secara langsung.
+            </p>
+          </div>
+
+          <pre class="rounded-lg bg-[var(--bg-app)] border border-[var(--border)] p-4 font-mono text-[11.5px] leading-relaxed text-[var(--text-main)] overflow-x-auto"><code id="homeSyncedCode"><span class="text-[var(--text-muted)]">/* meta {"dur": 6, "ratio": "16:9"} */</span>
+<span class="text-[var(--accent-text)]">const</span> template = <span id="codeModeVal" class="ed-code-flash">"crystal"</span>;
+<span class="text-[var(--accent-text)]">const</span> wireframe = <span id="codeWireVal" class="ed-code-flash">false</span>;
+<span class="text-[var(--accent-text)]">return function</span> render(t, D, P, overlayCtx) {
+  mesh.rotation.y = t * <span id="codeSpeedVal" class="ed-code-flash">1.0</span>;
+  renderer.render(scene, camera);
+};</code></pre>
+
+          <div class="flex items-center justify-between pt-3 border-t border-[var(--border)] text-xs text-[var(--text-sub)]">
+            <div class="flex items-center gap-2.5">
+              <img src="assets/lysakr.jpg" alt="lysakr" class="w-6 h-6 rounded-md object-cover border border-[var(--border)]" />
+              <span>by <strong class="font-medium text-[var(--text-main)]">lysakr</strong></span>
+            </div>
+            <button id="homeOpenActiveTplBtn" type="button" data-launch-template="crystal" class="nb-btn st-btn-active inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-medium cursor-pointer">
+              <span>Open in Studio</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <main id="viewStudio" class="hidden flex-1 flex flex-col min-h-0 lg:h-[calc(100vh-52px)] lg:max-h-[calc(100vh-52px)] lg:overflow-hidden p-2 gap-2">
+  <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden gap-2">
+
+    <!-- FAR-LEFT VERTICAL ACTIVITY RAIL (Studio Tool Navigation Bar) -->
+    <aside aria-label="Navigasi Panel Studio" class="glass-pane rounded-2xl px-2 py-1.5 lg:px-1.5 lg:py-2.5 flex lg:flex-col items-center justify-between gap-1.5 shrink-0 overflow-x-auto">
+      <div class="flex lg:flex-col items-center gap-1">
+        <button id="railCodeBtn" type="button" title="Toggle Panel Editor Kode" class="rail-btn rail-active w-8 h-8 rounded-md flex items-center justify-center cursor-pointer shrink-0">
+          <i data-lucide="code-2" class="w-4 h-4"></i>
+        </button>
+        <div class="w-px h-4 lg:w-5 lg:h-px bg-[var(--border)] my-0.5 shrink-0"></div>
+        <button id="railAudioBtn" type="button" data-rail-tab="audio" title="Inspector: Audio & VO" class="rail-btn w-8 h-8 rounded-md flex items-center justify-center cursor-pointer shrink-0">
+          <i data-lucide="music" class="w-4 h-4"></i>
+        </button>
+        <button id="railRenderBtn" type="button" data-rail-tab="render" title="Inspector: Export & Resolusi" class="rail-btn rail-active w-8 h-8 rounded-md flex items-center justify-center cursor-pointer shrink-0">
+          <i data-lucide="settings-2" class="w-4 h-4"></i>
+        </button>
+        <button id="railPropsBtn" type="button" data-rail-tab="props" title="Inspector: Props Kode" class="rail-btn w-8 h-8 rounded-md flex items-center justify-center cursor-pointer shrink-0">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+        </button>
+        <button id="railFxBtn" type="button" data-rail-tab="fx" title="Inspector: Efek & Grading" class="rail-btn w-8 h-8 rounded-md flex items-center justify-center cursor-pointer shrink-0">
+          <i data-lucide="wand-2" class="w-4 h-4"></i>
+        </button>
+        <button id="railAssetsBtn" type="button" data-rail-tab="assets" title="Inspector: Aset 3D (.glb)" class="rail-btn w-8 h-8 rounded-md flex items-center justify-center cursor-pointer shrink-0">
+          <i data-lucide="box" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="hidden lg:flex flex-col items-center gap-1 pt-2 border-t border-[var(--border)] w-full">
+        <button id="railTimelineBtn" type="button" title="Toggle Dock Timeline Bawah" class="rail-btn rail-active w-8 h-8 rounded-md flex items-center justify-center cursor-pointer shrink-0">
+          <i data-lucide="rows-3" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE COLUMN: Floating Liquid Glass 3-Pane Row + Full-Width Bottom Timeline Dock -->
+    <div class="flex-1 min-w-0 flex flex-col min-h-0 gap-2">
+
+      <!-- UPPER 3-PANE STUDIO ROW: Code Explorer | Program Monitor | Docked Inspector -->
+      <div class="flex-1 min-h-0 flex flex-col lg:flex-row items-stretch overflow-hidden">
+
+        <!-- PANE 1 (LEFT): CODE EXPLORER & EDITOR -->
+        <section id="editorPane" style="flex-basis: 35%;" class="w-full lg:w-auto lg:min-w-[260px] lg:max-w-[58%] glass-pane rounded-2xl overflow-hidden flex flex-col h-[380px] lg:h-full shrink-0">
+          <!-- Panel Nav Bar: File Tab + Template + Auto/Run -->
+          <div class="panel-header-bar px-2 py-1.5 flex items-center justify-between gap-1.5 shrink-0">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[var(--bg-editor)] border border-[var(--border)] text-[10px] font-mono font-semibold text-[var(--accent-text)] shrink-0">
+                <i data-lucide="file-code-2" class="w-3 h-3"></i>
+                <span>scene.js</span>
+              </span>
+              <select id="templateSelect" aria-label="Pilih Template 3D" class="min-w-0 max-w-[160px] xl:max-w-[200px] border rounded px-1.5 py-0.5 text-[11px] font-medium focus:outline-none focus:border-[var(--accent)] cursor-pointer">
+                <option value="blenderEevee">Blender Eevee Studio</option>
+                <option value="robloxPorch">Roblox Porch</option>
+                <option value="crystal">Studio Crystal</option>
+                <option value="cards">3D Cards</option>
+                <option value="wave">Voxel Wave</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button id="autoRunToggleBtn" type="button" title="Auto-Run: otomatis jalankan kode saat mengetik" class="nb-btn st-btn-soft px-2 py-1 rounded text-[10px] font-semibold flex items-center gap-1 cursor-pointer">
+                <i data-lucide="zap" class="w-3 h-3"></i><span class="hidden sm:inline">Auto</span>
+              </button>
+              <button id="runCodeBtn" type="button" title="Jalankan Kode (Ctrl+Enter)" class="nb-btn st-btn-active inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded cursor-pointer">
+                <i data-lucide="play" class="w-3 h-3"></i>
+                <span>Run</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Secondary Code Utility Bar -->
+          <div class="px-2 py-1 bg-[var(--bg-panel)] border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-1 shrink-0">
+            <div class="flex items-center gap-1 relative">
+              <button id="importCodeBtn" type="button" title="Impor File .js" class="nb-btn st-btn p-1 rounded cursor-pointer">
+                <i data-lucide="upload" class="w-3 h-3"></i>
+              </button>
+              <input id="importCodeInput" type="file" accept=".js,.txt" class="hidden" />
+              <button id="exportCodeBtn" type="button" title="Unduh Kode .js" class="nb-btn st-btn p-1 rounded cursor-pointer">
+                <i data-lucide="download" class="w-3 h-3"></i>
+              </button>
+              <button id="copyCodeBtn" type="button" title="Salin Kode" class="nb-btn st-btn p-1 rounded cursor-pointer">
+                <i data-lucide="copy" class="w-3 h-3"></i>
+              </button>
+              <button id="historyBtn" type="button" title="Riwayat Versi Kode" class="nb-btn st-btn p-1 rounded cursor-pointer">
+                <i data-lucide="history" class="w-3 h-3"></i>
+              </button>
+              <button id="resetCodeBtn" type="button" title="Reset ke Template" class="nb-btn st-btn p-1 rounded cursor-pointer">
+                <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+              </button>
+              <button id="copyAiContextBtn" type="button" title="Salin Konteks untuk AI" class="nb-btn st-btn-ai p-1 rounded cursor-pointer">
+                <i data-lucide="wand-sparkles" class="w-3 h-3"></i>
+              </button>
+              <!-- Version History Popover -->
+              <div id="historyPopover" class="hidden absolute left-0 top-8 z-40 w-60 nb-box rounded-lg p-2 space-y-1.5">
+                <div class="flex items-center justify-between px-1">
+                  <span class="text-[11px] font-semibold text-[var(--text-main)]">Riwayat Versi Scene</span>
+                  <button id="closeHistoryBtn" type="button" class="text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer">×</button>
+                </div>
+                <div id="historyList" class="space-y-1 max-h-44 overflow-y-auto custom-scroll"></div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1">
+              <button type="button" data-snippet="rbox" class="nb-btn st-btn px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold text-[var(--accent-text)] cursor-pointer">+rbox</button>
+              <button type="button" data-snippet="sky" class="nb-btn st-btn px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold text-[var(--accent-text)] cursor-pointer">+Sky</button>
+              <button type="button" data-snippet="char" class="nb-btn st-btn px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold text-[var(--accent-text)] cursor-pointer">+Char</button>
+            </div>
+          </div>
+
+          <!-- Matte Code Editor Area -->
+          <div class="flex-1 flex min-h-0 bg-[var(--bg-editor)] relative overflow-hidden">
+            <pre id="lineNumbers" aria-hidden="true" class="line-gutter select-none text-right py-2.5 px-2 overflow-hidden m-0 min-w-[36px]">1</pre>
+            <textarea id="codeEditor" spellcheck="false" wrap="off" aria-label="Editor Kode Composition 3D" class="code-editor flex-1 w-full py-2.5 px-3 resize-none focus:outline-none overflow-auto"></textarea>
+          </div>
+
+          <!-- Editor Status Bar -->
+          <div class="px-2.5 py-1 border-t studio-toolbar text-xs flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span id="statusDot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+              <span id="statusText" class="font-medium text-[var(--text-sub)] truncate text-[10px]">Siap • Meta & SFX otomatis</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 font-mono text-[10px] text-[var(--text-muted)]">
+              <span id="cursorPosText" class="hidden sm:inline">Ln 1, Col 1</span>
+              <span id="compileTimeText" class="font-semibold text-[var(--accent-text)]"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- DRAGGABLE SPLIT HANDLE (Desktop) -->
+        <div id="splitResizer" class="hidden lg:flex flush-resizer" title="Geser untuk ubah lebar panel editor"></div>
+
+        <!-- PANE 2 (CENTER): PROGRAM MONITOR + TRANSPORT BAR -->
+        <section id="stagePane" class="relative flex-1 min-w-0 glass-pane rounded-2xl overflow-hidden flex flex-col">
+          <!-- Monitor Panel Navigation Bar -->
+          <div class="panel-header-bar px-2 py-1 flex flex-wrap items-center justify-between gap-1 shrink-0">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[var(--text-sub)] flex items-center gap-1">
+                <i data-lucide="monitor-play" class="w-3.5 h-3.5 text-[var(--accent-text)]"></i>
+                <span>Program</span>
+              </span>
+              <span class="text-[var(--border-strong)]">|</span>
+              <span id="hudResolution" class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-[var(--bg-editor)] border border-[var(--border)] text-[var(--text-sub)]">404×720</span>
+              <span id="hudFps" class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-[var(--bg-editor)] border border-[var(--border)] text-[var(--text-sub)]">30 FPS</span>
+              <span id="hudSfxBadge" class="hidden text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded st-btn-soft">SFX 0</span>
+              <span id="hudAudioBadge" class="hidden text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded st-btn-vo">VO</span>
+              <span id="hudFreeCamBadge" class="hidden text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded st-btn-ai">Free-Cam</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <select id="zoomSelect" aria-label="Zoom Viewport" title="Zoom Viewport Monitor" class="border rounded px-1.5 py-0.5 text-[10px] font-mono font-semibold cursor-pointer">
+                <option value="fit">Fit</option>
+                <option value="0.5">50%</option>
+                <option value="0.75">75%</option>
+                <option value="1">100%</option>
+              </select>
+              <button id="gridOverlayBtn" type="button" title="Rule-of-Thirds Grid Komposisi" class="nb-btn st-btn inline-flex items-center gap-1 px-1.5 py-1 rounded text-[11px] font-medium cursor-pointer">
+                <i data-lucide="grid-3x3" class="w-3 h-3"></i>
+              </button>
+              <button id="freeCamToggleBtn" type="button" title="Free-Cam (geser sudut kamera)" class="nb-btn st-btn inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium cursor-pointer">
+                <i data-lucide="move-3d" class="w-3 h-3"></i>
+                <span class="hidden sm:inline">Kamera</span>
+              </button>
+              <button id="safeZoneBtn" type="button" title="Safe Zone Shorts/TikTok" class="nb-btn st-btn inline-flex items-center gap-1 px-1.5 py-1 rounded text-[11px] font-medium cursor-pointer">
+                <i data-lucide="smartphone" class="w-3 h-3"></i>
+              </button>
+              <button id="toggleInspectorBtn" type="button" title="Buka / Tutup Panel Inspector Kanan" class="nb-btn st-btn-soft inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-semibold cursor-pointer">
+                <i data-lucide="panel-right" class="w-3 h-3"></i>
+                <span class="hidden 2xl:inline">Audio & Export</span>
+                <i id="inspectorChevron" data-lucide="chevron-right" class="w-3 h-3 transition-transform duration-150"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Clean Neutral Viewport Stage (No Clutter Overlapping Video) -->
+          <div id="viewportContainer" class="viewport-stage relative flex-1 flex items-center justify-center p-2 overflow-hidden min-h-[280px]">
+            <div id="canvasFrame" class="relative rounded overflow-hidden border border-[var(--border-strong)] bg-black flex items-center justify-center" style="box-shadow: var(--shadow-frame);">
+              <canvas id="glCanvas" class="block w-full h-full"></canvas>
+              <canvas id="overlayCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+              <!-- Rule-of-Thirds Composition Grid (Preview Only) -->
+              <div id="thirdsGridOverlay" class="hidden thirds-grid-overlay absolute inset-0 pointer-events-none"></div>
+              <!-- Safe Zone Overlay (Preview Only) -->
+              <div id="safeZoneOverlay" class="hidden safe-zone-overlay absolute inset-0 pointer-events-none">
+                <div class="absolute right-2 bottom-[22%] w-8 h-32 rounded border border-dashed border-violet-400/70 bg-violet-500/15"></div>
+                <div class="absolute left-2 right-12 bottom-3 h-10 rounded border border-dashed border-violet-400/70 bg-violet-500/15"></div>
+              </div>
+              <!-- Free-Cam Coordinate Bar -->
+              <div id="freeCamBar" class="hidden absolute bottom-2 left-2 right-2 backdrop-blur-md text-[var(--text-main)] border border-[var(--border-strong)] shadow-lg rounded-md px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-mono" style="background: var(--freecam-bg);">
+                <span id="freeCamCoords" class="truncate text-[var(--text-sub)]">Pos(0,0,0) • Look(0,0,0)</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button id="setCamABtn" type="button" class="px-2 py-0.5 rounded bg-[var(--bg-elevated)] hover:bg-[var(--bg-hover)] text-[var(--accent-text)] border border-[var(--border)] font-semibold cursor-pointer">Set A</button>
+                  <button id="setCamBBtn" type="button" class="px-2 py-0.5 rounded bg-[var(--bg-elevated)] hover:bg-[var(--bg-hover)] text-[var(--accent-text)] border border-[var(--border)] font-semibold cursor-pointer">Set B</button>
+                  <button id="copyCamPathBtn" type="button" class="hidden px-2 py-0.5 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold cursor-pointer">Salin A→B</button>
+                  <button id="copyCamBtn" type="button" class="px-2 py-0.5 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold cursor-pointer">Salin</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Centered Pro NLE Transport Bar -->
+          <div class="px-2.5 py-1.5 studio-toolbar border-t flex flex-wrap items-center justify-between gap-1.5 shrink-0">
+            <!-- Left Timecode Display -->
+            <div class="flex items-center gap-1.5 font-mono tabular-nums text-[11px] bg-[var(--bg-editor)] border border-[var(--border)] rounded px-2 py-1">
+              <span id="currentTimeLabel" class="text-[var(--accent-text)] font-semibold">00.00s</span>
+              <span class="text-[var(--text-muted)]">/</span>
+              <span id="totalTimeLabel" class="text-[var(--text-sub)]">05.00s</span>
+              <span class="hidden xl:inline text-[var(--border-strong)]">|</span>
+              <span id="frameCounterLabel" class="hidden xl:inline text-[10px] text-[var(--text-muted)]">0 / 150 frame</span>
+            </div>
+
+            <!-- Center Transport Controls -->
+            <div class="flex items-center gap-1">
+              <button id="restartBtn" type="button" title="Kembali ke 0.00s" class="nb-btn st-btn p-1.5 rounded cursor-pointer">
+                <i data-lucide="skip-back" class="w-3.5 h-3.5"></i>
+              </button>
+              <button id="prevFrameBtn" type="button" title="Mundur 1 frame (←)" class="nb-btn st-btn p-1.5 rounded cursor-pointer">
+                <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+              </button>
+              <button id="playPauseBtn" type="button" title="Putar / Jeda (Spasi)" class="nb-btn st-btn-active inline-flex items-center gap-1 px-3 py-1.5 rounded text-xs font-semibold cursor-pointer">
+                <i id="playPauseIcon" data-lucide="pause" class="w-3.5 h-3.5"></i>
+                <span id="playPauseLabel">Jeda</span>
+              </button>
+              <button id="nextFrameBtn" type="button" title="Maju 1 frame (→)" class="nb-btn st-btn p-1.5 rounded cursor-pointer">
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </button>
+              <button id="loopToggleBtn" type="button" title="Ulangi otomatis" class="nb-btn st-btn-soft p-1.5 rounded cursor-pointer">
+                <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <!-- Right Quick Actions -->
+            <div class="flex items-center gap-1">
+              <button id="addMarkerBtn" type="button" title="Tambah Marker (M)" class="nb-btn st-btn inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium cursor-pointer">
+                <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
+                <span class="hidden sm:inline">Marker</span>
+              </button>
+              <button id="quickVoBtn" type="button" title="Upload Voice Over untuk Scene Aktif" class="nb-btn st-btn-vo inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-semibold cursor-pointer">
+                <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                <span>+ VO</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- FLUSH INSPECTOR RESIZER (Desktop) -->
+        <div id="inspectorResizer" class="hidden lg:flex flush-resizer" title="Geser untuk ubah lebar panel Inspector"></div>
+
+        <!-- PANE 3 (RIGHT): FLUSH DOCKED INSPECTOR PANEL -->
+        <aside id="inspectorCard" style="width: 300px;" class="w-full lg:w-auto lg:min-w-[250px] lg:max-w-[440px] glass-pane rounded-2xl overflow-hidden flex flex-col shrink-0 lg:h-full">
+          <!-- Inspector Navigation Header Bar -->
+          <div class="panel-header-bar px-2 py-1.5 flex items-center justify-between gap-1 shrink-0">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[var(--text-sub)] flex items-center gap-1">
+              <i data-lucide="sliders-horizontal" class="w-3 h-3 text-[var(--accent-text)]"></i>
+              <span>Inspector</span>
+            </span>
+            <button id="closeInspectorBtn" type="button" title="Tutup Panel Inspector (Esc)" class="nb-btn st-btn p-1 rounded cursor-pointer">
+              <i data-lucide="x" class="w-3 h-3"></i>
+            </button>
+          </div>
+
+          <!-- Inspector Sub-Tab Navigation Bar -->
+          <div class="grid grid-cols-5 gap-1 p-1.5 bg-[var(--bg-panel)] border-b border-[var(--border)] shrink-0" role="tablist">
+            <button id="inspAudioBtn" type="button" role="tab" aria-selected="false" title="Audio & VO" class="nb-pill-idle py-1 px-1 rounded text-[10px] flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+              <i data-lucide="music" class="w-3.5 h-3.5"></i><span>Audio</span>
+            </button>
+            <button id="inspRenderBtn" type="button" role="tab" aria-selected="true" title="Pengaturan Export" class="nb-pill-active py-1 px-1 rounded text-[10px] flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+              <i data-lucide="settings-2" class="w-3.5 h-3.5"></i><span>Export</span>
+            </button>
+            <button id="inspPropsBtn" type="button" role="tab" aria-selected="false" title="Props Kode" class="nb-pill-idle py-1 px-1 rounded text-[10px] flex flex-col items-center justify-center gap-0.5 cursor-pointer relative">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i><span>Props</span>
+              <span id="propsCountBadge" class="absolute top-0.5 right-0.5 text-[8px] px-1 rounded bg-[var(--bg-editor)] text-[var(--accent-text)] font-mono">0</span>
+            </button>
+            <button id="inspFxBtn" type="button" role="tab" aria-selected="false" title="Efek Visual" class="nb-pill-idle py-1 px-1 rounded text-[10px] flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+              <i data-lucide="wand-2" class="w-3.5 h-3.5"></i><span>Efek</span>
+            </button>
+            <button id="inspAssetsBtn" type="button" role="tab" aria-selected="false" title="Aset 3D" class="nb-pill-idle py-1 px-1 rounded text-[10px] flex flex-col items-center justify-center gap-0.5 cursor-pointer relative">
+              <i data-lucide="box" class="w-3.5 h-3.5"></i><span>Aset</span>
+              <span id="assetsCountBadge" class="absolute top-0.5 right-0.5 text-[8px] px-1 rounded bg-[var(--bg-editor)] text-[var(--accent-text)] font-mono">0</span>
+            </button>
+          </div>
+
+          <!-- Scrollable Inspector Body -->
+          <div class="flex-1 overflow-y-auto custom-scroll min-h-0">
+            <!-- TAB 1: EXPORT SETTINGS -->
+            <div id="inspRenderPanel" class="p-2.5 space-y-2.5">
+              <div class="space-y-1">
+                <label class="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">Resolusi</label>
+                <div id="resGroup" class="grid grid-cols-5 gap-1">
+                  <button type="button" data-res="480" class="nb-pill-idle rounded py-1 text-[10px] cursor-pointer">480p</button>
+                  <button type="button" data-res="720" class="nb-pill-active rounded py-1 text-[10px] cursor-pointer">720p</button>
+                  <button type="button" data-res="1080" class="nb-pill-idle rounded py-1 text-[10px] cursor-pointer">1080p</button>
+                  <button type="button" data-res="1440" class="nb-pill-idle rounded py-1 text-[10px] cursor-pointer">1440p</button>
+                  <button type="button" data-res="2160" class="nb-pill-idle rounded py-1 text-[10px] cursor-pointer">4K</button>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <label class="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">Rasio (Otomatis dari kode)</label>
+                <div id="ratioGroup" class="grid grid-cols-4 gap-1">
+                  <button type="button" data-ratio="1:1" class="nb-pill-idle rounded py-1 text-[11px] cursor-pointer">1:1</button>
+                  <button type="button" data-ratio="16:9" class="nb-pill-idle rounded py-1 text-[11px] cursor-pointer">16:9</button>
+                  <button type="button" data-ratio="9:16" class="nb-pill-active rounded py-1 text-[11px] cursor-pointer">9:16</button>
+                  <button type="button" data-ratio="4:5" class="nb-pill-idle rounded py-1 text-[11px] cursor-pointer">4:5</button>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <label class="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">FPS</label>
+                <div id="fpsGroup" class="grid grid-cols-3 gap-1">
+                  <button type="button" data-fps="24" class="nb-pill-idle rounded py-1 text-[11px] cursor-pointer">24</button>
+                  <button type="button" data-fps="30" class="nb-pill-active rounded py-1 text-[11px] cursor-pointer">30</button>
+                  <button type="button" data-fps="60" class="nb-pill-idle rounded py-1 text-[11px] cursor-pointer">60</button>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <label class="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">Durasi (Otomatis dari kode)</label>
+                <div id="durGroup" class="grid grid-cols-4 gap-1">
+                  <button type="button" data-dur="3" class="nb-pill-idle rounded py-1 text-[11px] cursor-pointer">3s</button>
+                  <button type="button" data-dur="5" class="nb-pill-active rounded py-1 text-[11px] cursor-pointer">5s</button>
+                  <button type="button" data-dur="10" class="nb-pill-idle rounded py-1 text-[11px] cursor-pointer">10s</button>
+                  <button type="button" data-dur="custom" class="nb-pill-idle rounded py-1 text-[11px] cursor-pointer">Kustom</button>
+                </div>
+                <div id="customDurRow" class="hidden pt-1 flex items-center gap-2">
+                  <input id="customDurationInput" type="number" min="1" max="120" step="1" value="5" class="w-20 border rounded px-2 py-0.5 text-xs font-mono font-semibold focus:outline-none focus:border-[var(--accent)]" />
+                  <span class="text-xs font-medium text-[var(--text-sub)]">detik</span>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <label class="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">Bitrate</label>
+                <div id="qualityGroup" class="grid grid-cols-4 gap-1">
+                  <button type="button" data-quality="low" class="nb-pill-idle rounded py-1 text-[10px] cursor-pointer">Low</button>
+                  <button type="button" data-quality="medium" class="nb-pill-active rounded py-1 text-[10px] cursor-pointer">Med</button>
+                  <button type="button" data-quality="high" class="nb-pill-idle rounded py-1 text-[10px] cursor-pointer">High</button>
+                  <button type="button" data-quality="ultra" class="nb-pill-idle rounded py-1 text-[10px] cursor-pointer">Max</button>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <label class="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">Transisi Antar-Scene</label>
+                <select id="transitionSelect" aria-label="Transisi Antar-Scene" class="w-full border rounded px-2 py-1 text-[11px] font-medium cursor-pointer">
+                  <option value="none">Transisi: Cut</option>
+                  <option value="fade">Transisi: Fade</option>
+                  <option value="flash">Transisi: Flash</option>
+                  <option value="dissolve">Transisi: Dissolve</option>
+                </select>
+              </div>
+              <div class="studio-surface rounded-md p-2 text-xs space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span id="summaryDim" class="font-mono font-bold text-[var(--text-main)]">404×720</span>
+                  <div class="flex items-center gap-1.5">
+                    <span id="summaryFrames" class="font-mono font-semibold text-[var(--accent-text)]">150f</span>
+                    <span id="encoderSupportLabel" class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[var(--accent-soft)] text-[var(--accent-text)]">MP4</span>
+                  </div>
+                </div>
+                <label class="inline-flex items-center gap-1.5 text-[10px] font-medium text-[var(--text-sub)] cursor-pointer" title="Preview 0.6x pixel agar ringan, tetap Full HD saat Render MP4">
+                  <input id="lightPreviewToggle" type="checkbox" class="accent-violet-500" />
+                  <span>Preview Ringan (0.6× pixel)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- TAB 2: PROPS -->
+            <div id="inspPropsPanel" class="hidden p-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-1">
+                <p class="text-[11px] text-[var(--text-sub)]">Dari <code class="bg-[var(--bg-editor)] px-1 py-0.5 rounded text-[var(--accent-text)] font-mono text-[10px]">/* props */</code></p>
+                <button id="resetPropsBtn" type="button" class="nb-btn st-btn text-[10px] font-semibold px-2 py-1 rounded cursor-pointer">Default</button>
+              </div>
+              <div id="propsContainer" class="grid grid-cols-1 gap-2"></div>
+            </div>
+
+            <!-- TAB 3: EFEK VISUAL -->
+            <div id="inspFxPanel" class="hidden p-2.5 space-y-2.5">
+              <div class="space-y-1">
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">Preset Suasana</span>
+                <div id="fxPresetGroup" class="grid grid-cols-2 gap-1">
+                  <button type="button" data-fx="normal" class="nb-btn st-btn px-2 py-1 rounded text-[11px] font-semibold cursor-pointer">Normal</button>
+                  <button type="button" data-fx="sunset" class="nb-btn st-btn-amber px-2 py-1 rounded text-[11px] font-semibold cursor-pointer">Sunset</button>
+                  <button type="button" data-fx="horror" class="nb-btn st-btn-soft px-2 py-1 rounded text-[11px] font-semibold cursor-pointer">Dramatis</button>
+                  <button type="button" data-fx="vivid" class="nb-btn st-btn-vo px-2 py-1 rounded text-[11px] font-semibold cursor-pointer">Cerah</button>
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="studio-surface rounded-md p-2 space-y-0.5">
+                  <div class="flex justify-between text-[11px] font-medium text-[var(--text-sub)]"><span>Glow</span><span id="fxBloomVal" class="font-mono text-[var(--accent-text)]">0%</span></div>
+                  <input id="fxBloom" type="range" min="0" max="100" step="1" value="0" class="nb-slider w-full" />
+                </div>
+                <div class="studio-surface rounded-md p-2 space-y-0.5">
+                  <div class="flex justify-between text-[11px] font-medium text-[var(--text-sub)]"><span>Vignette</span><span id="fxVignetteVal" class="font-mono text-[var(--accent-text)]">0%</span></div>
+                  <input id="fxVignette" type="range" min="0" max="85" step="1" value="0" class="nb-slider w-full" />
+                </div>
+                <div class="studio-surface rounded-md p-2 space-y-0.5">
+                  <div class="flex justify-between text-[11px] font-medium text-[var(--text-sub)]"><span>Terang</span><span id="fxBrightVal" class="font-mono text-[var(--accent-text)]">100%</span></div>
+                  <input id="fxBright" type="range" min="60" max="140" step="1" value="100" class="nb-slider w-full" />
+                </div>
+                <div class="studio-surface rounded-md p-2 space-y-0.5">
+                  <div class="flex justify-between text-[11px] font-medium text-[var(--text-sub)]"><span>Kontras</span><span id="fxContrastVal" class="font-mono text-[var(--accent-text)]">100%</span></div>
+                  <input id="fxContrast" type="range" min="70" max="150" step="1" value="100" class="nb-slider w-full" />
+                </div>
+                <div class="studio-surface rounded-md p-2 space-y-0.5">
+                  <div class="flex justify-between text-[11px] font-medium text-[var(--text-sub)]"><span>Saturasi</span><span id="fxSatVal" class="font-mono text-[var(--accent-text)]">100%</span></div>
+                  <input id="fxSat" type="range" min="30" max="180" step="1" value="100" class="nb-slider w-full" />
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 4: ASET 3D (.glb / .gltf) -->
+            <div id="inspAssetsPanel" class="hidden p-2.5 space-y-2">
+              <button id="pickGlbBtn" type="button" class="nb-btn st-btn-soft w-full py-2 rounded-md flex items-center justify-center gap-1.5 text-xs font-semibold cursor-pointer">
+                <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                <span>Impor Model 3D (.glb)</span>
+              </button>
+              <input id="glbFileInput" type="file" accept=".glb,.gltf" multiple class="hidden" />
+              <div id="assetsListContainer" class="grid grid-cols-1 gap-2"></div>
+            </div>
+
+            <!-- TAB 5: AUDIO MIXER (VO PER-SCENE + BGM + SFX) -->
+            <div id="inspAudioPanel" class="hidden p-2.5 space-y-2.5">
+              <button id="pickAudioBtn" type="button" class="nb-btn st-btn-vo w-full py-2 px-3 rounded-md flex items-center justify-center gap-2 text-xs font-semibold cursor-pointer">
+                <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                <span>Upload Voice Over Scene Ini</span>
+              </button>
+              <input id="audioFileInput" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg" class="hidden" />
+
+              <div class="flex items-center gap-1.5">
+                <select id="bgmPresetSelect" aria-label="Pilih BGM Ambient" class="flex-1 border rounded-md px-2 py-1.5 text-xs font-medium cursor-pointer">
+                  <option value="off">BGM: Mati</option>
+                  <option value="space">BGM: Space Ambient</option>
+                  <option value="epic">BGM: Epic Pulse</option>
+                  <option value="suspense">BGM: Suspense</option>
+                </select>
+                <button id="pickBgmBtn" type="button" title="Upload File BGM Sendiri" class="nb-btn st-btn p-1.5 rounded-md cursor-pointer">
+                  <i data-lucide="music" class="w-3.5 h-3.5"></i>
+                </button>
+                <input id="bgmFileInput" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg" class="hidden" />
+              </div>
+
+              <div class="studio-surface rounded-md p-2 space-y-1.5">
+                <div>
+                  <div class="flex justify-between text-[10px] font-medium text-[var(--text-sub)]"><span>Vol VO</span><span id="volVoVal" class="font-mono text-[var(--accent-text)]">100%</span></div>
+                  <input id="volVo" type="range" min="0" max="150" value="100" class="nb-slider w-full" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-[10px] font-medium text-[var(--text-sub)]"><span>Vol SFX</span><span id="volSfxVal" class="font-mono text-[var(--accent-text)]">85%</span></div>
+                  <input id="volSfx" type="range" min="0" max="150" value="85" class="nb-slider w-full" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-[10px] font-medium text-[var(--text-sub)]"><span>Vol BGM</span><span id="volBgmVal" class="font-mono text-[var(--accent-text)]">35%</span></div>
+                  <input id="volBgm" type="range" min="0" max="100" value="35" class="nb-slider w-full" />
+                </div>
+              </div>
+
+              <div class="space-y-1.5 text-[11px] font-medium text-[var(--text-sub)]">
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input id="autoSliceVoToggle" type="checkbox" class="accent-violet-500" />
+                  <span>Bagi 1 VO ke Semua Scene</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input id="autoDuckToggle" type="checkbox" checked class="accent-violet-500" />
+                  <span>Auto-Ducking saat VO aktif</span>
+                </label>
+              </div>
+
+              <div id="audioLoadedCard" class="hidden studio-surface rounded-md p-2 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p id="audioFileName" class="text-xs font-semibold text-[var(--text-main)] truncate">audio.mp3</p>
+                    <p id="audioFileMeta" class="text-[10px] font-mono text-[var(--text-muted)]">0 MB • 0 dtk</p>
+                  </div>
+                  <button id="removeAudioBtn" type="button" class="nb-btn st-btn p-1 rounded hover:!bg-rose-950/70 hover:!text-rose-300 cursor-pointer">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+                <audio id="audioPreviewEl" controls class="w-full h-8"></audio>
+                <button id="matchAudioDurBtn" type="button" class="nb-btn st-btn-active w-full py-1.5 rounded text-xs font-semibold cursor-pointer">
+                  Samakan Durasi Scene ke VO
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- FULL-WIDTH BOTTOM MULTI-TRACK NLE TIMELINE DOCK -->
+      <section id="timelineDock" class="glass-pane rounded-2xl overflow-hidden flex flex-col shrink-0">
+        <!-- Timeline Navigation & Scene Filmstrip Bar -->
+        <div id="sceneBar" class="panel-header-bar px-2.5 py-1 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 overflow-x-auto custom-scroll min-w-0 flex-1">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[var(--text-sub)] flex items-center gap-1 shrink-0 pr-2 border-r border-[var(--border)]">
+              <i data-lucide="film" class="w-3 h-3 text-[var(--accent-text)]"></i>
+              <span>Timeline</span>
+            </span>
+            <div id="sceneTabsContainer" class="flex items-center gap-1.5"></div>
+            <button id="addSceneBtn" type="button" title="Tambah Scene Baru" class="nb-btn st-btn-soft px-2 py-0.5 rounded text-[10px] font-semibold flex items-center gap-1 shrink-0 cursor-pointer">
+              <i data-lucide="plus" class="w-3 h-3"></i>
+              <span>Scene</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-1 shrink-0 pl-2 border-l border-[var(--border)]">
+            <span id="autoSaveBadge" title="Status Auto-Save" class="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded st-btn-vo hidden sm:inline">Tersimpan</span>
+            <button id="moveSceneLeftBtn" type="button" title="Geser scene ke kiri" class="nb-btn st-btn p-1 rounded cursor-pointer">
+              <i data-lucide="arrow-left" class="w-3 h-3"></i>
+            </button>
+            <button id="moveSceneRightBtn" type="button" title="Geser scene ke kanan" class="nb-btn st-btn p-1 rounded cursor-pointer">
+              <i data-lucide="arrow-right" class="w-3 h-3"></i>
+            </button>
+            <button id="dupSceneBtn" type="button" title="Duplikat scene" class="nb-btn st-btn p-1 rounded cursor-pointer">
+              <i data-lucide="copy-plus" class="w-3 h-3"></i>
+            </button>
+            <button id="delSceneBtn" type="button" title="Hapus scene" class="nb-btn st-btn p-1 rounded hover:!bg-rose-950/70 hover:!text-rose-300 cursor-pointer">
+              <i data-lucide="trash-2" class="w-3 h-3"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Multi-Track Grid: Left Track Headers + Right Ruler / V1 / A1 with Continuous Playhead -->
+        <div class="flex items-stretch bg-[var(--bg-editor)]">
+          <!-- Track Headers Column -->
+          <div class="w-20 sm:w-24 bg-[var(--bg-toolbar)] border-r border-[var(--border)] flex flex-col shrink-0 select-none">
+            <div class="h-5 px-2 border-b border-[var(--border)] flex items-center text-[9px] font-mono uppercase tracking-wider text-[var(--text-muted)]">
+              Ruler
+            </div>
+            <div class="h-7 px-2 border-b border-[var(--border)] flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0"></span>
+              <span class="text-[10px] font-mono font-bold text-[var(--text-main)] truncate">V1 Video</span>
+            </div>
+            <div class="h-9 px-2 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+              <span class="text-[10px] font-mono font-bold text-[var(--text-sub)] truncate">A1 VO/SFX</span>
+            </div>
+          </div>
+
+          <!-- Interactive Multi-Track Lanes + Continuous Playhead Needle -->
+          <div id="timelineTracksArea" class="relative flex-1 min-w-0 flex flex-col cursor-ew-resize select-none">
+            <!-- Continuous Vertical Playhead Needle -->
+            <div id="playheadNeedle" class="playhead-needle" style="left: 0%;"></div>
+
+            <!-- Row 0: Time Ruler -->
+            <div class="relative h-5 bg-[var(--bg-toolbar)] border-b border-[var(--border)] overflow-hidden">
+              <canvas id="timeRulerCanvas" class="block w-full h-full pointer-events-none"></canvas>
+            </div>
+
+            <!-- Row 1: V1 Scene Clip Track -->
+            <div class="relative h-7 px-1 py-0.5 border-b border-[var(--border)] bg-[var(--bg-editor)] flex items-center">
+              <div id="v1ClipBlock" class="w-full h-full rounded-sm bg-[var(--accent-soft)] border border-[var(--accent-border)] border-t-2 border-t-[var(--accent)] px-2 flex items-center justify-between text-[10px] font-mono text-[var(--text-main)] overflow-hidden">
+                <span id="v1ClipTitle" class="font-semibold truncate">Scene 1 • composition.js</span>
+                <span id="v1ClipDur" class="text-[var(--accent-text)] font-semibold shrink-0 ml-2">6.0s</span>
+              </div>
+            </div>
+
+            <!-- Row 2: A1 Audio Waveform + SFX Pins + Marker Pins + Scrubber -->
+            <div class="relative h-9 bg-[var(--bg-editor)] overflow-hidden flex items-center">
+              <div class="absolute inset-x-0 top-1/2 h-px bg-black/[0.06] pointer-events-none"></div>
+              <canvas id="waveformCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-90"></canvas>
+              <div id="sfxPinsLayer" class="absolute inset-0 pointer-events-none"></div>
+              <div id="markerPinsLayer" class="absolute inset-0 pointer-events-none"></div>
+              <input id="timeScrubber" type="range" min="0" max="5" step="0.0333" value="0" aria-label="Timeline Scrubber" class="nb-slider relative z-10 w-full opacity-0 hover:opacity-100 transition-opacity cursor-ew-resize" />
+            </div>
+          </div>
+        </div>
+        <div id="markersList" class="hidden px-2.5 py-1 bg-[var(--bg-toolbar)] border-t border-[var(--border)] flex flex-wrap items-center gap-1.5"></div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- BOTTOM 24PX PRO DESKTOP STATUS FOOTER BAR -->
+  <footer id="studioStatusFooter" class="hidden lg:flex h-7 px-3.5 studio-toolbar rounded-xl border items-center justify-between text-[10px] font-mono text-[var(--text-muted)] shrink-0 select-none">
+    <div class="flex items-center gap-3">
+      <span id="footerWorkspaceLabel" class="text-[var(--accent-text)] font-semibold">Workspace: Editing</span>
+      <span class="text-[var(--border-strong)]">|</span>
+      <span id="footerSceneSummary">1 Scene • Siap Render</span>
+    </div>
+    <div class="flex items-center gap-3">
+      <span><kbd class="px-1 py-0.2 rounded bg-[var(--bg-editor)] border border-[var(--border)] text-[var(--text-sub)]">Space</kbd> Play</span>
+      <span><kbd class="px-1 py-0.2 rounded bg-[var(--bg-editor)] border border-[var(--border)] text-[var(--text-sub)]">Ctrl+Enter</kbd> Run</span>
+      <span><kbd class="px-1 py-0.2 rounded bg-[var(--bg-editor)] border border-[var(--border)] text-[var(--text-sub)]">F</kbd> Fokus</span>
+      <span><kbd class="px-1 py-0.2 rounded bg-[var(--bg-editor)] border border-[var(--border)] text-[var(--text-sub)]">M</kbd> Marker</span>
+    </div>
+  </footer>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 2: GALERI RENDER                                                   -->
+  <!-- ======================================================================= -->
+  <section id="viewGallery" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 space-y-4 lg:overflow-y-auto custom-scroll">
+    <div class="studio-panel rounded-lg p-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h2 class="font-display text-base font-bold text-[var(--text-main)] flex items-center gap-2">
+          <i data-lucide="film" class="w-4 h-4 text-[var(--accent-text)]"></i><span>Galeri Render Lokal</span>
+        </h2>
+        <p class="text-xs text-[var(--text-muted)]">Hasil render tersimpan permanen di penyimpanan browser (IndexedDB).</p>
+      </div>
+      <button id="refreshGalleryBtn" type="button" class="nb-btn st-btn-soft inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer">
+        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span>Muat Ulang</span>
+      </button>
+    </div>
+    <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 3: DOKUMENTASI & SKILL.MD                                          -->
+  <!-- ======================================================================= -->
+  <section id="viewDocs" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-5 space-y-4 lg:overflow-y-auto custom-scroll">
+    <div class="studio-panel rounded-lg p-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h2 class="font-display text-base font-bold text-[var(--text-main)] flex items-center gap-2">
+          <i data-lucide="book-open" class="w-4 h-4 text-[var(--accent-text)]"></i><span>Dokumentasi Composition 3D</span>
+        </h2>
+        <p class="text-xs text-[var(--text-muted)]">Salin Markdown atau unduh <code class="bg-[var(--bg-editor)] px-1.5 py-0.5 rounded text-[var(--accent-text)] font-mono">SKILL.md</code> untuk AI agent.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="copyDocsMdBtn" type="button" class="nb-btn st-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Salin Markdown</span>
+        </button>
+        <button id="downloadSkillMdBtn" type="button" class="nb-btn st-btn-active inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i><span>Unduh SKILL.md</span>
+        </button>
+      </div>
+    </div>
+
+    <article class="studio-panel rounded-lg p-5 sm:p-6 space-y-4 text-xs sm:text-sm text-[var(--text-sub)] leading-relaxed">
+      <h3 class="font-display text-sm font-bold text-[var(--accent-text)]">1. Kontrak Runtime 3D</h3>
+      <p>Kode dijalankan sekali untuk tahap <strong class="text-[var(--text-main)]">setup</strong>, lalu wajib mengembalikan fungsi <code class="bg-[var(--bg-editor)] px-1.5 py-0.5 rounded text-[var(--accent-text)] font-mono">return function render(t, D, P, overlayCtx) { ... };</code> yang dipanggil deterministik setiap frame.</p>
+      <h3 class="font-display text-sm font-bold text-[var(--accent-text)]">2. Variabel Tersedia</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse rounded-md overflow-hidden border border-[var(--border)]">
+          <thead class="bg-[var(--bg-toolbar)] font-semibold text-[var(--text-main)]">
+            <tr><th class="border border-[var(--border)] px-3 py-2">Variabel</th><th class="border border-[var(--border)] px-3 py-2">Kegunaan</th></tr>
+          </thead>
+          <tbody class="bg-[var(--bg-editor)]">
+            <tr><td class="border border-[var(--border)] px-3 py-2 font-mono font-semibold text-[var(--accent-text)]">THREE, scene, camera, renderer</td><td class="border border-[var(--border)] px-3 py-2">Objek Three.js siap pakai (otomatis di-dispose saat reload)</td></tr>
+            <tr><td class="border border-[var(--border)] px-3 py-2 font-mono font-semibold text-[var(--accent-text)]">t, D, W, H, P</td><td class="border border-[var(--border)] px-3 py-2">Waktu (detik), durasi total, lebar/tinggi genap, dan nilai props</td></tr>
+            <tr><td class="border border-[var(--border)] px-3 py-2 font-mono font-semibold text-[var(--accent-text)]">overlayCtx</td><td class="border border-[var(--border)] px-3 py-2">Canvas 2D transparan di atas WebGL untuk fade/teks/HUD</td></tr>
+            <tr><td class="border border-[var(--border)] px-3 py-2 font-mono font-semibold text-[var(--accent-text)]">assets</td><td class="border border-[var(--border)] px-3 py-2">Model 3D <code>.glb/.gltf</code> yang diunggah (panggil <code>assets.nama.clone()</code>)</td></tr>
+            <tr><td class="border border-[var(--border)] px-3 py-2 font-mono font-semibold text-[var(--accent-text)]">helpers</td><td class="border border-[var(--border)] px-3 py-2"><code>keyframes, camPath, squash, eeveeLight, playRig, clamp01, lerp, seg, easeOutCubic, easeInOutCubic, easeOutBack, rnd, makeTextTexture</code></td></tr>
+            <tr><td class="border border-[var(--border)] px-3 py-2 font-mono font-semibold text-[var(--accent-text)]">/* look {...} */</td><td class="border border-[var(--border)] px-3 py-2">Otomatis atur Blender Eevee HDRI (<code>studio/sunset/ocean/night</code>), <code>exposure</code>, <code>bloom</code>, <code>vignette</code>, <code>contrast</code>, <code>sat</code> langsung dari kode</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 4: TENTANG (Clean Static Liquid Glass Card — GitHub Ready) -->
+  <section id="viewAbout" class="hidden relative flex-1 w-full flex items-center justify-center px-4 pt-10 pb-28 overflow-hidden ed-hero-pine">
+    <canvas id="aboutSpiderCanvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+    <div class="relative z-10 max-w-sm w-full px-7 py-8 rounded-2xl text-center space-y-5 pointer-events-auto" style="background: linear-gradient(180deg, rgba(24, 42, 35, 0.78) 0%, rgba(16, 28, 23, 0.86) 100%); border: 1px solid rgba(216, 184, 130, 0.28); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.14);">
+      <!-- Developer Photo in Warm Brass Frame -->
+      <div class="flex justify-center">
+        <div class="w-28 h-28 rounded-[24px] overflow-hidden border-2 border-[#D8B882]/60 shadow-[0_14px_32px_rgba(0,0,0,0.45)] bg-[#101C17]">
+          <img id="devPhotoImg" src="assets/lysakr.jpg" alt="lysakr" class="w-full h-full object-cover" />
+        </div>
+      </div>
+
+      <!-- Clean Read-Only Identity -->
+      <div class="space-y-1">
+        <h2 class="font-display text-2xl font-extrabold text-[#F7F5EF] tracking-tight">lysakr</h2>
+        <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D8B882]">Edelweiss Studio</p>
+      </div>
+
+      <p class="text-xs text-[#C4CFC9] leading-relaxed px-2">
+        Dibuat oleh lysakr untuk bikin animasi 3D &amp; 2D berbasis kode langsung di browser.
+      </p>
+
+
+    </div>
+  </section>
+
+  <!-- Pro Dark Export Progress Modal -->
+  <div id="exportModal" class="hidden fixed inset-0 z-50 backdrop-blur-sm flex items-center justify-center p-4" style="background: var(--modal-backdrop);">
+    <div class="nb-box rounded-xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-sm font-bold text-[var(--text-main)]">Merender Video 3D</h3>
+          <p id="exportModeText" class="text-xs text-[var(--text-muted)]">Encoding deterministik frame-by-frame</p>
+        </div>
+        <span id="exportPercentText" class="font-mono text-sm font-bold px-2.5 py-1 rounded-md bg-[var(--accent-soft)] text-[var(--accent-text)]">0%</span>
+      </div>
+      <div class="w-full h-2.5 bg-[var(--bg-editor)] rounded-full overflow-hidden border border-[var(--border)]">
+        <div id="exportProgressBar" class="h-full bg-gradient-to-r from-[#252522] to-[#A88D73] transition-all duration-75 rounded-full" style="width: 0%"></div>
+      </div>
+      <div class="flex items-center justify-between text-xs font-mono text-[var(--text-sub)]">
+        <span id="exportFrameStatus">Frame 0 / 150</span>
+        <span id="exportEtaStatus">Menyiapkan...</span>
+      </div>
+      <div class="flex justify-end">
+        <button id="cancelExportBtn" type="button" class="nb-btn st-btn px-3.5 py-1.5 rounded-md text-xs font-semibold cursor-pointer">
+          Batalkan Render
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pro Dark Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-4 right-4 z-50 opacity-0 translate-y-2 transition-all duration-200 bg-[var(--bg-toolbar)]/95 backdrop-blur-md border border-[var(--border-strong)] shadow-[0_10px_30px_rgba(0,0,0,0.55)] text-[var(--text-main)] text-xs font-medium px-3.5 py-2 rounded-lg flex items-center gap-2">
+    <span id="toastDot" class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
+    <span id="toastMessage">Notifikasi</span>
+  </div>
+
+  <script src="js/studio.js"></script>
+</body>
+</html>
