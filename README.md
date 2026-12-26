@@ -1,87 +1,57 @@
-# Edelweiss Studio
+<div align="center">
 
-Web-based 2D & 3D animation creative workspace berbasis kode yang berjalan 100% di browser menggunakan **Three.js**, **Canvas 2D**, **Web Audio**, dan **export MP4 lokal** (`mp4-muxer`).
+<img src="./assets/logo.png" alt="Edulweiss Studio Logo" width="140" />
 
-Dirancang & dibangun oleh **lysakr**.
+# Edulweiss Studio
 
----
+**Create in code. Bring ideas to life.**  
+Client-side **3D Code-to-MP4 Animation Studio** langsung di browser—tulis atau tempel kode Three.js / Canvas, preview *real-time*, dan export jadi video **MP4** lengkap dengan auto-SFX tanpa install software berat.
 
-## Fitur Utama
+[[https://img.shields.io/badge/Live%20Demo-lysakr.github.io%2Fedelweiss-1e4d3b?style=for-the-badge&logo=githubpages&logoColor=e5b850]](https://lysakr.github.io/edelweiss/)
+[[https://img.shields.io/badge/Three.js-WebGL-18362b?style=for-the-badge&logo=threedotjs&logoColor=white]](https://threejs.org/)
+[[https://img.shields.io/badge/100%25-Client--Side-e5b850?style=for-the-badge]](#)
 
-- **Live 3D & 2D Code Editor** — Tulis animasi Three.js + overlay Canvas 2D dengan Auto-Run, Version History, dan Pre-Flight Check.
-- **Audio Mixer & Timeline** — Dukungan voice-over (VO Auto-Slice), SFX, dan BGM Auto-Ducking.
-- **Browser-Native MP4 Export** — Render frame-by-frame deterministik hingga 60 fps menjadi file `.mp4` secara lokal tanpa backend.
-- **5 Starter Templates** — Blender Eevee Studio, Roblox Porch (9:16), Studio Crystal, 3D Cards, dan Voxel Wave.
-- **Editorial UI** — Palet *Forest Pine & Warm Brass*, Hero dengan jaring elastis interaktif, dock navigasi *Liquid Glass*, serta mode `Light` & `Dark`.
+<br />
 
----
+<img src="./assets/preview-beranda.png" alt="Edulweiss Studio Beranda" width="92%" />
 
-## Struktur Folder
+</div>
 
-```text
-edulweiss-studio/
-├── index.html
-├── css/
-│   └── style.css
+## ✨ Fitur Utama
+
+- **⚡ Zero-Install di Browser** — 100% *client-side*, cukup buka web dan langsung buat animasi 3D.
+- **🎬 Direct Export ke MP4** — Render langsung dari kode Three.js / Canvas ke MP4 (mendukung `9:16` Shorts/Reels & `16:9` YouTube).
+- **🔊 Auto SFX Engine** — Sinkronkan efek suara langsung dari header komentar `/* sfx [...] */` tanpa edit audio manual.
+- **🗂️ Galeri Render Lokal (IndexedDB)** — Arsip hasil render tersimpan otomatis di browser, siap diputar ulang atau diunduh kapan saja.
+- **🎨 Forest Pine & Warm Brass UI** — Antarmuka bersih dengan *Liquid Glass* floating dock.
+
+## 🖼️ Preview
+
+| Beranda | Studio Editor & Live 3D |
+| :---: | :---: |
+| <img src="./assets/preview-beranda.png" alt="Beranda Edulweiss Studio" width="100%" /> | <img src="./assets/preview-studio.png" alt="Studio Editor Edulweiss" width="100%" /> |
+
+## 🚀 Cara Menggunakan
+
+### 1. Buka Langsung di Browser
+Kunjungi **[https://lysakr.github.io/edelweiss/](https://lysakr.github.io/edelweiss/)**, masuk ke tab **Studio**, tempel kode animasi 3D kamu, klik **Run**, lalu **Export MP4**.
+
+### 2. Jalankan Secara Lokal
+```bash
+git clone [https://github.com/lysakr/edelweiss.git](https://github.com/lysakr/edelweiss.git)
+cd edelweiss
+python -m http.server 8000
+
+
+edelweiss/
+├── index.html              # Halaman utama & navigasi dock
 ├── js/
-│   ├── tailwind-config.js
-│   └── studio.js
+│   ├── studio.js           # Engine studio, renderer 3D, SFX & export MP4
+│   ├── ricks-pipeline.js   # Pipeline 2D-in-3D WebGL
+│   └── ...
 ├── assets/
 │   ├── logo.png
-│   └── lysakr.jpg
-├── LICENSE
+│   ├── lysakr.png
+│   ├── preview-beranda.png
+│   └── preview-studio.png
 └── README.md
-```
-
----
-
-## Cara Menjalankan di Komputer Lokal
-
-Aplikasi ini tidak membutuhkan proses build atau instalasi dependency (`npm install`), cukup dijalankan lewat local HTTP server agar semua aset dan fitur export MP4 berjalan normal.
-
-### 1. Clone atau Download Repository
-```bash
-git clone https://github.com/USERNAME_KAMU/edelweiss-studio.git
-cd edelweiss-studio
-```
-*(Atau klik tombol hijau **Code → Download ZIP**, lalu ekstrak foldernya.)*
-
-### 2. Pilih Salah Satu Cara Menjalankan Server Lokal
-
-#### Opsi A — Menggunakan Python (Paling Cepat · Windows / macOS / Linux)
-Buka terminal / PowerShell di dalam folder `edulweiss-studio`, lalu jalankan:
-```bash
-python -m http.server 8000
-```
-*(Jika di macOS/Linux perintah `python` tidak dikenali, gunakan `python3 -m http.server 8000`.)*
-
-Setelah muncul `Serving HTTP on ... port 8000`, buka browser dan kunjungi:
-```text
-http://localhost:8000
-```
-
-#### Opsi B — Menggunakan VS Code (Live Server)
-1. Buka folder `edulweiss-studio` di **Visual Studio Code**.
-2. Install ekstensi **Live Server** (oleh Ritwick Dey).
-3. Klik kanan `index.html` → pilih **Open with Live Server**.
-
-#### Opsi C — Menggunakan Node.js
-```bash
-npx serve .
-```
-Lalu buka URL lokal yang ditampilkan di terminal (biasanya `http://localhost:3000`).
-
-> **Catatan:** Hindari membuka `index.html` dengan double-click langsung (`file://...`) karena browser modern membatasi akses WebCodecs/MP4 muxing dan beberapa modul di protokol `file://`.
-
----
-
-## Teknologi
-
-- [Three.js](https://threejs.org/) (r128 — `GLTFLoader`, `OrbitControls`)
-- HTML5 Canvas 2D & Web Audio API
-- [mp4-muxer](https://github.com/Vanilagy/mp4-muxer)
-- [Tailwind CSS](https://tailwindcss.com/) & [Lucide Icons](https://lucide.dev/)
-
-## Lisensi
-
-MIT License © 2026 **lysakr**
