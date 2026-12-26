@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="100%" height="300">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#08140f" />
+      <stop offset="55%" stop-color="#10251c" />
+      <stop offset="100%" stop-color="#07110d" />
+    </linearGradient>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a88032" stop-opacity="0.2" />
+      <stop offset="50%" stop-color="#edd084" />
+      <stop offset="100%" stop-color="#a88032" stop-opacity="0.2" />
+    </linearGradient>
+    <radialGradient id="glow" cx="81%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="#e5b850" stop-opacity="0.13" />
+      <stop offset="100%" stop-color="#10251c" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="card">
+      <rect width="1200" height="300" rx="14" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .spider-patrol { transform-origin: 0px 0px; animation: patrol 11s ease-in-out infinite; }
+    .leg-l { transform-origin: 0px 0px; animation: strideL 1.3s ease-in-out infinite; }
+    .leg-r { transform-origin: 0px 0px; animation: strideR 1.3s ease-in-out infinite; }
+    .web-glow { animation: webPulse 7s ease-in-out infinite; }
+    @keyframes patrol {
+      0%, 100% { transform: translate(970px, 146px) rotate(0deg); }
+      25% { transform: translate(942px, 126px) rotate(-12deg); }
+      50% { transform: translate(998px, 164px) rotate(10deg); }
+      75% { transform: translate(960px, 172px) rotate(-6deg); }
+    }
+    @keyframes strideL { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-3.5deg); } }
+    @keyframes strideR { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(3.5deg); } }
+    @keyframes webPulse { 0%, 100% { opacity: 0.26; } 50% { opacity: 0.44; } }
+  </style>
+
+  <g clip-path="url(#card)">
+    <rect width="1200" height="300" fill="url(#bg)" />
+    <rect width="1200" height="300" fill="url(#glow)" />
+
+    
+    <g class="web-glow" transform="translate(970, 150)" fill="none" stroke="#e5b850" stroke-width="0.75">
+      <line x1="0" y1="-165" x2="0" y2="165" stroke-opacity="0.42" />
+      <line x1="-165" y1="0" x2="165" y2="0" stroke-opacity="0.42" />
+      <line x1="-118" y1="-118" x2="118" y2="118" stroke-opacity="0.34" />
+      <line x1="118" y1="-118" x2="-118" y2="118" stroke-opacity="0.34" />
+      <polygon points="0,-46 33,-33 46,0 33,33 0,46 -33,33 -46,0 -33,-33" stroke-opacity="0.55" />
+      <polygon points="0,-90 64,-64 90,0 64,64 0,90 -64,64 -90,0 -64,-64" stroke-opacity="0.38" />
+      <polygon points="0,-136 96,-96 136,0 96,96 0,136 -96,96 -136,0 -96,-96" stroke-opacity="0.22" />
+      <circle cx="64" cy="-64" r="1.6" fill="#edd084" />
+      <circle cx="-64" cy="64" r="1.6" fill="#edd084" />
+    </g>
+
+    
+    <g class="spider-patrol">
+      <g class="leg-l" fill="none" stroke="#e5b850" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="-6,-9 -25,-34 -46,-25" />
+        <polyline points="-8,-5 -37,-15 -57,-2" />
+        <polyline points="-8,-1 -39,10 -53,31" />
+        <polyline points="-6,4 -27,28 -40,54" />
+        <circle cx="-25" cy="-34" r="1.4" fill="#f7f4ec" stroke="none" />
+        <circle cx="-37" cy="-15" r="1.4" fill="#f7f4ec" stroke="none" />
+        <circle cx="-39" cy="10" r="1.4" fill="#f7f4ec" stroke="none" />
+        <circle cx="-27" cy="28" r="1.4" fill="#f7f4ec" stroke="none" />
+      </g>
+      <g class="leg-r" fill="none" stroke="#e5b850" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6,-9 25,-34 46,-25" />
+        <polyline points="8,-5 37,-15 57,-2" />
+        <polyline points="8,-1 39,10 53,31" />
+        <polyline points="6,4 27,28 40,54" />
+        <circle cx="25" cy="-34" r="1.4" fill="#f7f4ec" stroke="none" />
+        <circle cx="37" cy="-15" r="1.4" fill="#f7f4ec" stroke="none" />
+        <circle cx="39" cy="10" r="1.4" fill="#f7f4ec" stroke="none" />
+        <circle cx="27" cy="28" r="1.4" fill="#f7f4ec" stroke="none" />
+      </g>
+
+      <polygon points="0,-16 9,-5 0,4 -9,-5" fill="#08140f" stroke="#f7f4ec" stroke-width="1.2" />
+      <polygon points="0,4 14,19 0,40 -14,19" fill="#08140f" stroke="#e5b850" stroke-width="1.4" />
+      <polygon points="0,11 6,19 0,28 -6,19" fill="#e5b850" fill-opacity="0.22" stroke="#e5b850" stroke-width="0.9" />
+      <circle cx="0" cy="19" r="1.8" fill="#edd084" />
+    </g>
+
+    
+    <text x="80" y="148" fill="#f7f4ec" font-family="Georgia, &#39;Times New Roman&#39;, serif" font-size="64" font-weight="400" letter-spacing="-1">Edelweiss</text>
+    <text x="372" y="148" fill="#e5b850" font-family="Georgia, &#39;Times New Roman&#39;, serif" font-style="italic" font-size="60" font-weight="400">Studio</text>
+    <rect x="80" y="170" width="84" height="1.5" fill="url(#brass)" />
+    <text x="80" y="206" fill="#9fb5aa" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Helvetica, sans-serif" font-size="16" font-weight="300" letter-spacing="1.6">Create in code. Bring ideas to life.</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="1199" height="299" rx="13.5" fill="none" stroke="#e5b850" stroke-opacity="0.24" stroke-width="1" />
+</svg>
