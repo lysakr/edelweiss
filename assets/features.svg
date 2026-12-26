@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 116" width="100%" height="116">
+  <defs>
+    <linearGradient id="tile" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091611" />
+      <stop offset="100%" stop-color="#11271e" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .rot { transform-origin: 14px 14px; animation: spin 10s linear infinite; }
+    .bar1 { transform-origin: 4px 22px; animation: eq 1.4s ease-in-out infinite; }
+    .bar2 { transform-origin: 10px 22px; animation: eq 1.4s ease-in-out 0.25s infinite; }
+    .bar3 { transform-origin: 16px 22px; animation: eq 1.4s ease-in-out 0.5s infinite; }
+    .bar4 { transform-origin: 22px 22px; animation: eq 1.4s ease-in-out 0.75s infinite; }
+    .layer-top { animation: lift 3.2s ease-in-out infinite; }
+    .rec { animation: blink 2.2s ease-in-out infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes eq { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
+    @keyframes lift { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-3.5px); } }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.28; } }
+  </style>
+
+  
+  <g transform="translate(0, 0)">
+    <rect x="0.5" y="0.5" width="265" height="115" rx="12" fill="url(#tile)" stroke="#e5b850" stroke-opacity="0.24" stroke-width="1" />
+    <g transform="translate(28, 44)" fill="none" stroke="#e5b850" stroke-width="1.3">
+      <polygon class="rot" points="14,1 26,14 14,27 2,14" />
+      <circle cx="14" cy="14" r="2.2" fill="#edd084" stroke="none" />
+    </g>
+    <text x="76" y="55" fill="#f7f4ec" font-family="Georgia, &#39;Times New Roman&#39;, serif" font-size="18" font-weight="400">WebGL</text>
+    <text x="76" y="75" fill="#89a598" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="1">BROWSER NATIVE</text>
+  </g>
+
+  
+  <g transform="translate(285, 0)">
+    <rect x="0.5" y="0.5" width="265" height="115" rx="12" fill="url(#tile)" stroke="#e5b850" stroke-opacity="0.24" stroke-width="1" />
+    <g transform="translate(28, 45)" fill="none" stroke="#e5b850" stroke-width="1.3">
+      <rect x="1" y="3" width="26" height="20" rx="4" />
+      <polygon points="11,9 18,13 11,17" fill="#edd084" stroke="none" />
+      <circle class="rec" cx="22" cy="8" r="1.8" fill="#e5b850" stroke="none" />
+    </g>
+    <text x="76" y="55" fill="#f7f4ec" font-family="Georgia, &#39;Times New Roman&#39;, serif" font-size="18" font-weight="400">Direct MP4</text>
+    <text x="76" y="75" fill="#89a598" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="1">30 FPS · 9:16</text>
+  </g>
+
+  
+  <g transform="translate(570, 0)">
+    <rect x="0.5" y="0.5" width="265" height="115" rx="12" fill="url(#tile)" stroke="#e5b850" stroke-opacity="0.24" stroke-width="1" />
+    <g transform="translate(28, 45)" fill="none" stroke="#e5b850" stroke-width="1.3">
+      <polyline points="2,18 14,24 26,18" stroke-opacity="0.45" />
+      <polygon class="layer-top" points="14,3 26,10 14,17 2,10" fill="#e5b850" fill-opacity="0.12" />
+    </g>
+    <text x="76" y="55" fill="#f7f4ec" font-family="Georgia, &#39;Times New Roman&#39;, serif" font-size="18" font-weight="400">2D-in-3D</text>
+    <text x="76" y="75" fill="#89a598" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="1">RICKS PIPELINE</text>
+  </g>
+
+  
+  <g transform="translate(855, 0)">
+    <rect x="0.5" y="0.5" width="264" height="115" rx="12" fill="url(#tile)" stroke="#e5b850" stroke-opacity="0.24" stroke-width="1" />
+    <g transform="translate(30, 44)" stroke="#e5b850" stroke-width="2" stroke-linecap="round">
+      <line class="bar1" x1="4" y1="8" x2="4" y2="22" />
+      <line class="bar2" x1="10" y1="3" x2="10" y2="22" />
+      <line class="bar3" x1="16" y1="6" x2="16" y2="22" />
+      <line class="bar4" x1="22" y1="10" x2="22" y2="22" />
+    </g>
+    <text x="76" y="55" fill="#f7f4ec" font-family="Georgia, &#39;Times New Roman&#39;, serif" font-size="18" font-weight="400">Auto SFX</text>
+    <text x="76" y="75" fill="#89a598" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="1">INDEXEDDB</text>
+  </g>
+</svg>
